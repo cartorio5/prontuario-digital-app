@@ -1,4 +1,6 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+This is the Prontuário Digital Expo/React Native application. Prioritize mobile-first patterns, performance, cross-platform compatibility, and the security limits in `docs/REQUISITOS_SEGURANCA.md`.
+
+Use pnpm exclusively. Do not add clinical storage, Supabase credentials, or remote migrations unless a later block explicitly approves them.
 
 ## Expo has changed — do not trust your training data
 
@@ -10,15 +12,15 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+This project uses pnpm. Do not use npm, yarn, or bun.
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+pnpm exec expo install <package>  # resolves SDK-compatible versions
+pnpm start                         # dev server on port 3000
+pnpm lint
+pnpm typecheck
+pnpm exec expo-doctor              # dependency and config diagnosis
+pnpm exec expo install --fix       # fix incompatible package versions
 ```
 
 Run lint and typecheck before declaring any task done.
@@ -31,7 +33,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Building with EAS
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `pnpm dlx eas-cli <command>` when a later block explicitly asks for it. Do not build or submit during the local foundation block.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules

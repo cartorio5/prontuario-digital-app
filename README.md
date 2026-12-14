@@ -1,56 +1,70 @@
-# Welcome to your Expo app 👋
+# Prontuário Digital
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile novo para prontuário eletrônico de odontologia e harmonização orofacial, em Android, iOS e tablet. Este repositório está na **Fase 1, Bloco 01**: somente a fundação local.
 
-## Get started
+Não há pacientes, fotos, termos, assinaturas nem servidor conectado. A tela inicial deixa isso explícito.
 
-1. Install dependencies
+## Requisitos locais
 
-   ```bash
-   npm install
-   ```
+- Node.js 22.13 ou superior na linha 22, 24.3 ou superior na linha 24, ou Node.js 26. Este ambiente usa Node.js 26.15.0.
+- pnpm 10.33.0. Não use npm ou yarn neste projeto.
+- Git.
+- Para aparelho físico: Expo Go compatível com o **SDK 58**. O SDK 59 ainda não deve ser usado neste bloco, porque o Expo Go correspondente só chega às lojas em 6 de janeiro de 2027.
 
-2. Start the app
+O ícone e a splash ainda são os placeholders do template Expo. A paleta da tela já é a identidade provisória.
 
-   ```bash
-   npx expo start
-   ```
+## Executar
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Na pasta do projeto:
 
 ```bash
-npm run reset-project
+pnpm install
+pnpm start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+O Metro sobe na porta **3000**.
 
-### Other setup steps
+### Celular ou tablet, Android e iOS
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+1. Instale o Expo Go atualizado pela loja do aparelho.
+2. Confirme que o aparelho e o computador estão na mesma rede.
+3. Rode `pnpm start`.
+4. Escaneie o QR Code com o Expo Go no Android, ou com a câmera no iPhone.
+5. No tablet, o mesmo projeto abre em duas colunas quando a largura útil chega a 768 pontos.
 
-## Learn more
+Não há emulador Android nem simulador iOS configurados nesta máquina. iOS nativo exige macOS. A verificação feita aqui foi Web, TypeScript, lint, testes e empacotamento web.
 
-To learn more about developing your project with Expo, look at the following resources:
+### Navegador
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+pnpm web
+```
 
-## Join the community
+Abra `http://localhost:3000`. O navegador não substitui o teste no Expo Go.
 
-Join our community of developers creating universal apps.
+## Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Comando | Função |
+| --- | --- |
+| `pnpm start` | Servidor de desenvolvimento na porta 3000 |
+| `pnpm web` | Mesmo servidor, abrindo a versão web |
+| `pnpm typecheck` | Verificação TypeScript |
+| `pnpm lint` | ESLint do Expo |
+| `pnpm test` | Testes unitários, sem modo watch |
+
+## O que este bloco contém
+
+- Expo SDK 58, React Native 0.88, TypeScript e Expo Router.
+- Tela inicial com carregamento, erro e conteúdo local.
+- Pastas de domínio, serviços, testes, documentação e `supabase/migrations` vazia.
+- Nenhum projeto Supabase, nenhuma migration e nenhuma publicação.
+
+## Segurança
+
+Segredos de servidor, inclusive `service_role`, não entram no aplicativo nem no Git. O arquivo `.env` está ignorado. `.env.example` só documenta o limite futuro e não contém chaves.
+
+Não existe criptografia configurada. Não existe bucket. Não existe assinatura. Nada disso deve ser descrito como pronto.
+
+## Próximo passo
+
+O bloco seguinte recomendado é criar, somente com aprovação explícita, um projeto Supabase **novo e separado**, com autenticação e isolamento multi-clínica, ainda sem tabelas clínicas definitivas. Esse bloco não foi executado.
