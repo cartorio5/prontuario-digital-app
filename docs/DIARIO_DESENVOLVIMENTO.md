@@ -1,5 +1,13 @@
 # Diário de desenvolvimento
 
+## 2026-12-14 — Bloco 02.3, cliente Supabase
+
+Execução assistida por Grok 4.7. O arquivo local passou a se chamar `.env`, ignorado pelo Git, com a URL reduzida à origem do projeto. Foram instalados `@supabase/supabase-js` 2.120.0 e `expo-secure-store` 58.0.4. O cliente fica em `src/lib/supabase`, recusa chave de servidor e recusa os projetos de outros sistemas. No aparelho a sessão é fatiada e gravada no cofre; na web de desenvolvimento usa o armazenamento do navegador.
+
+A consulta somente leitura ao projeto `bxqgbsunyphlfbcmmrki` respondeu: Auth health 200, Auth settings 200 e ausência da tabela `clinicas` com código PGRST205. Esse reference id não é o de OS Clínica, OS Imponência nem ACIMI. A conta do CLI que listou projetos não exibiu o nome `prontuario-digital-app-br`. O Auth desse projeto ainda aceita cadastro público por e-mail; isso não foi alterado. Nenhuma tabela, usuário, migration, bucket ou deploy foi criado.
+
+`pnpm typecheck`, `pnpm lint`, `pnpm test -- --ci` (3 suítes, 13 testes) e `pnpm dlx expo-doctor` (20/20) concluíram sem erro. A chave publicável não aparece em arquivo rastreado. O cofre nativo não foi exercitado em aparelho ou emulador.
+
 ## 2026-12-14 — Bloco 02, proposta sem execução
 
 Conferência local: Node.js 26.15.0, Git com um commit do template e a fundação ainda fora desse commit. Não há cliente Supabase, `.env`, SQL nem vínculo com outro sistema. A listagem remota de projetos não foi concluída porque a autenticação do painel não permaneceu aberta. A proposta de tabelas, RLS e papéis ficou em `docs/PROPOSTA_SUPABASE_BLOCO_02.md`. Nada foi criado no Supabase.

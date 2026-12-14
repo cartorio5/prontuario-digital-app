@@ -2,11 +2,14 @@
 
 Esta pasta reserva o lugar das migrations e, nas fases seguintes, das Edge Functions.
 
-No BLOCO 01:
+O cliente do aplicativo fica em `src/lib/supabase` e recebe somente a URL e a chave publicável do projeto exclusivo.
 
-- não existe projeto Supabase remoto deste aplicativo;
+Nesta etapa:
+
+- a URL e a chave publicável ficam no `.env` local, ignorado pelo Git;
 - não há SQL clínico;
 - nenhuma migration foi aplicada;
-- a chave `service_role` não deve ser criada nem copiada para o app.
+- nenhuma tabela, usuário ou bucket foi criado por este aplicativo;
+- a chave `service_role` não deve ser copiada para o app.
 
 O diretório `supabase/migrations` permanece vazio de propósito.

@@ -25,7 +25,8 @@ const FOUNDATION_ITEMS: readonly FoundationItem[] = [
   {
     id: 'supabase',
     title: 'Supabase separado',
-    detail: 'PostgreSQL, Auth, Storage privado e Edge Functions ainda não foram criados.',
+    detail:
+      'Cliente local com chave publicável. Tabelas, usuários, Storage privado e Edge Functions ainda não foram criados.',
     state: 'planejado',
   },
   {

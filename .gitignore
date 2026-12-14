@@ -35,6 +35,7 @@ yarn-error.*
 .env.*
 !.env.example
 .env*.local
+/env
 
 # tests
 coverage/
@@ -47,3 +48,6 @@ example
 # generated native folders
 /ios
 /android
+
+# cache local do Supabase CLI
+supabase/.temp/

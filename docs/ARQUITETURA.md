@@ -2,7 +2,7 @@
 
 ## Decisão deste bloco
 
-O aplicativo é **React Native com Expo SDK 58, TypeScript e Expo Router**. O Supabase entra depois, num projeto separado, para PostgreSQL, Auth, Storage privado e Edge Functions. A organização é por domínio, com serviços desacoplados da interface.
+O aplicativo é **React Native com Expo SDK 58, TypeScript e Expo Router**. O cliente Supabase fica em `src/lib/supabase`, limitado à URL e à chave publicável do projeto exclusivo. Tabelas, Storage privado e Edge Functions continuam fora desta etapa. A organização é por domínio, com serviços desacoplados da interface.
 
 O SDK 58 é o estável compatível com o Expo Go disponível em 14 de dezembro de 2026. O SDK 59 já existe como pré-lançamento, mas o Expo Go dessa versão só chega às lojas em 6 de janeiro de 2027. Por isso ele não foi instalado.
 
@@ -25,7 +25,7 @@ src/app/index.tsx
   -> FoundationHome
 ```
 
-Não há rede, banco, arquivo clínico nem fila de sincronização.
+A tela inicial continua local. O cliente Supabase existe, mas nenhuma rota clínica o chama. Não há arquivo clínico nem fila de sincronização.
 
 ## Árvore
 
@@ -36,9 +36,9 @@ src/components/ui/        estados genéricos de carregamento, erro e aviso
 src/components/           texto e superfície com tema
 src/features/foundation/  regras da fundação, sem interface
 src/hooks/                estado da tela
-src/lib/                  layout adaptativo
+src/lib/                  layout adaptativo e cliente Supabase
 src/types/                tipos compartilhados
-src/services/             reservado; sem cliente remoto
+src/services/             reservado; sem serviço clínico
 assets/                   ícones ainda placeholder do template
 tests/                    testes unitários
 docs/                     produto, arquitetura, requisitos e decisões
@@ -47,7 +47,7 @@ supabase/migrations/      reservado; sem SQL
 
 ## O que é plano, não código
 
-- Autenticação e sessão.
+- Tela de autenticação. A sessão já pode ser persistida no cofre; o login ainda não existe.
 - Postgres com RLS por clínica e por papel.
 - Storage privado para foto e PDF.
 - Edge Functions para validação, hash, OTP e operações que não podem confiar no cliente.
