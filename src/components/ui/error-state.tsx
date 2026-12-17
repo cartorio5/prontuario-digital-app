@@ -1,56 +1,23 @@
-import { Pressable, StyleSheet, View } from 'react-native';
-
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { PrimaryButton } from '@/components/ui/primary-button';
+import { SurfaceCard } from '@/components/ui/surface-card';
 
 interface ErrorStateProps {
   message: string;
   onRetry: () => void;
+  title?: string;
 }
 
-export function ErrorState({ message, onRetry }: ErrorStateProps) {
-  const theme = useTheme();
+const DEFAULT_TITLE = 'Ambiente local indisponível';
 
+export function ErrorState({ message, onRetry, title = DEFAULT_TITLE }: ErrorStateProps) {
   return (
-    <View
-      accessibilityRole="alert"
-      style={[styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.danger }]}>
+    <SurfaceCard accessibilityRole="alert" tone="danger">
       <ThemedText type="smallBold" themeColor="danger">
-        Ambiente local indisponível
+        {title}
       </ThemedText>
       <ThemedText type="small">{message}</ThemedText>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Tentar novamente"
-        onPress={onRetry}
-        style={({ pressed }) => [
-          styles.button,
-          { backgroundColor: theme.accent, opacity: pressed ? 0.85 : 1 },
-        ]}>
-        <ThemedText type="smallBold" style={{ color: theme.onAccent }}>
-          Tentar novamente
-        </ThemedText>
-      </Pressable>
-    </View>
+      <PrimaryButton label="Tentar novamente" onPress={onRetry} />
+    </SurfaceCard>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    gap: Spacing.two,
-    borderWidth: 1,
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-    alignItems: 'flex-start',
-  },
-  button: {
-    minHeight: 48,
-    minWidth: 48,
-    borderRadius: 12,
-    paddingHorizontal: Spacing.three,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: Spacing.one,
-  },
-});

@@ -1,32 +1,44 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { SkeletonBlock } from '@/components/ui/skeleton-block';
+import { SurfaceCard } from '@/components/ui/surface-card';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-export function LoadingState() {
+interface LoadingStateProps {
+  label?: string;
+  detail?: string;
+}
+
+const DEFAULT_LABEL = 'Preparando o ambiente local';
+const DEFAULT_DETAIL = 'A leitura usa apenas a versão e a plataforma deste aplicativo.';
+
+export function LoadingState({
+  label = DEFAULT_LABEL,
+  detail = DEFAULT_DETAIL,
+}: LoadingStateProps) {
   const theme = useTheme();
 
   return (
-    <View
-      accessibilityRole="progressbar"
-      accessibilityLabel="Preparando o ambiente local"
-      style={[styles.card, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
-      <ActivityIndicator color={theme.accent} size="large" />
-      <ThemedText type="smallBold">Preparando o ambiente local</ThemedText>
+    <SurfaceCard accessibilityRole="progressbar" accessibilityLabel={label}>
+      <ActivityIndicator color={theme.accent} />
+      <View style={styles.bars}>
+        <SkeletonBlock width="72%" />
+        <SkeletonBlock width="100%" />
+        <SkeletonBlock width="84%" />
+      </View>
+      <ThemedText type="smallBold">{label}</ThemedText>
       <ThemedText type="small" themeColor="textSecondary">
-        A leitura usa apenas a versão e a plataforma deste aplicativo.
+        {detail}
       </ThemedText>
-    </View>
+    </SurfaceCard>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
+  bars: {
+    alignSelf: 'stretch',
     gap: Spacing.two,
-    borderWidth: 1,
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-    alignItems: 'flex-start',
   },
 });

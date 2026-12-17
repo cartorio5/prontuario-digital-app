@@ -6,8 +6,10 @@ node_modules/
 # Expo
 .expo/
 dist/
+dist-android/
 web-build/
 expo-env.d.ts
+.vercel/
 
 # Native
 .kotlin/
@@ -25,6 +27,7 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+debug.log
 
 # macOS
 .DS_Store
@@ -51,3 +54,7 @@ example
 
 # cache local do Supabase CLI
 supabase/.temp/
+.cursor/mcp.json
+
+.vercel
+.env*

@@ -1,8 +1,8 @@
 # Proposta do Bloco 02 — Supabase e segurança inicial
 
-Estado: **proposta, não executada**, em 14 de dezembro de 2026.
+Estado: **proposta histórica**. O rascunho abaixo não foi executado. A migration revisada `20261214180000_fundacao_multiclinica_rls.sql` foi aplicada em 15/12/2026 no projeto `bxqgbsunyphlfbcmmrki`; o histórico do runner ainda não foi regularizado. Não execute o SQL solto deste arquivo: a migration acrescenta travas que este rascunho não tem.
 
-Este arquivo não é uma migration. Não há projeto Supabase ligado a este repositório. Nenhum comando abaixo foi aplicado.
+Este arquivo não é uma migration. Nenhum comando abaixo foi aplicado.
 
 O banco, quando for criado com aprovação, é exclusivo do Prontuário Digital. Ele não reutiliza projeto, organização, URL, chave nem tabela de outro sistema.
 

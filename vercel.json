@@ -1,0 +1,14 @@
+{
+  "buildCommand": "pnpm typecheck && pnpm lint && pnpm exec jest --watchAll=false --ci && pnpm run build:web",
+  "outputDirectory": "dist",
+  "devCommand": "pnpm run web",
+  "installCommand": "pnpm install",
+  "cleanUrls": true,
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/"
+    }
+  ]
+}

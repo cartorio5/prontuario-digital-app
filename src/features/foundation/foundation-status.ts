@@ -26,7 +26,7 @@ const FOUNDATION_ITEMS: readonly FoundationItem[] = [
     id: 'supabase',
     title: 'Supabase separado',
     detail:
-      'Cliente local com chave publicável. Tabelas, usuários, Storage privado e Edge Functions ainda não foram criados.',
+      'Cliente local pronto e migration de clínicas ainda não aplicada. Storage privado e Edge Functions não foram criados.',
     state: 'planejado',
   },
   {

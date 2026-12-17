@@ -42,7 +42,7 @@ src/services/             reservado; sem serviço clínico
 assets/                   ícones ainda placeholder do template
 tests/                    testes unitários
 docs/                     produto, arquitetura, requisitos e decisões
-supabase/migrations/      reservado; sem SQL
+supabase/migrations/      primeira migration local, ensaiada só em Postgres descartável
 ```
 
 ## O que é plano, não código

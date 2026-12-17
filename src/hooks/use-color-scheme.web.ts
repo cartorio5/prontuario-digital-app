@@ -5,6 +5,10 @@ let clientScheme: ColorSchemeName = 'light';
 let hasResolvedClientScheme = false;
 
 function readSystemScheme(): ColorSchemeName {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
   return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
 }
 
@@ -20,16 +24,21 @@ function subscribe(onStoreChange: () => void) {
   };
 
   const subscription = Appearance.addChangeListener(publish);
+  const media = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  media?.addEventListener('change', publish);
   const frame = requestAnimationFrame(publish);
 
   return () => {
     cancelAnimationFrame(frame);
     subscription.remove();
+    media?.removeEventListener('change', publish);
   };
 }
 
 function getClientSnapshot(): ColorSchemeName {
-  return hasResolvedClientScheme ? clientScheme : 'light';
+  clientScheme = readSystemScheme();
+  hasResolvedClientScheme = true;
+  return clientScheme;
 }
 
 function getServerSnapshot(): ColorSchemeName {
