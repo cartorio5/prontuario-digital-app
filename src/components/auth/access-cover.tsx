@@ -1,7 +1,8 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { BrandLockup } from '@/components/v2/brand-lockup';
+import { AtelierText } from '@/components/v2/atelier-text';
+import { Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 interface AccessCoverProps {
@@ -16,8 +17,9 @@ export function AccessCover({ message }: AccessCoverProps) {
       accessibilityRole="progressbar"
       accessibilityLabel={message}
       style={[styles.cover, { backgroundColor: theme.background }]}>
-      <ActivityIndicator color={theme.accent} size="large" />
-      <ThemedText type="smallBold">{message}</ThemedText>
+      <BrandLockup />
+      <ActivityIndicator color={theme.accent} />
+      <AtelierText tone="action">{message}</AtelierText>
     </View>
   );
 }
@@ -31,8 +33,8 @@ const styles = StyleSheet.create({
     left: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.three,
-    padding: Spacing.four,
+    gap: Space[4],
+    padding: Space[6],
     zIndex: 10,
   },
 });

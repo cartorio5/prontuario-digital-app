@@ -1,13 +1,13 @@
-import { useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, useColorScheme, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { StyleSheet, useColorScheme, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { AppHeader } from '@/components/ui/app-header';
+import { DemoNotice } from '@/components/ui/demo-notice';
+import { GroupedList, GroupedRow } from '@/components/ui/grouped-list';
 import { PrimaryButton } from '@/components/ui/primary-button';
 import { Screen } from '@/components/ui/screen';
-import { SectionFrame } from '@/components/ui/section-frame';
-import { SettingsRow } from '@/components/ui/settings-row';
-import { Spacing } from '@/constants/theme';
+import { Space } from '@/constants/theme';
 import { roleLabel } from '@/features/auth/access';
 import { useAuth } from '@/features/auth/auth-provider';
 import { openClinical } from '@/features/demonstracao/navigation';
@@ -53,67 +53,70 @@ export default function SettingsScreen() {
           clinicName={access.clinicName}
           role={roleLabel(access.role)}
         />
-
-        <SettingsSection title="Minha conta">
-          <SettingsRow label="Nome" value={access.displayName} />
-          <SettingsRow label="Papel" value={roleLabel(access.role)} />
-          <Pressable accessibilityRole="button" onPress={() => openClinical('perfil')}>
-            <ThemedText type="smallBold" themeColor="jade">
-              Perfil profissional
-            </ThemedText>
-          </Pressable>
-        </SettingsSection>
-
-        <SettingsSection title="Minha clínica">
-          <SettingsRow label="Clínica" value={access.clinicName} />
-          <SettingsRow label="Papel nesta clínica" value={roleLabel(access.role)} />
-        </SettingsSection>
-
-        <SettingsSection title="Aparência">
+        <DemoNotice />
+        {access.authorizedClinicCount > 1 ? (
           <ThemedText type="small" themeColor="textSecondary">
-            O aplicativo acompanha o modo claro ou escuro do aparelho.
+            Esta sessão permanece na clínica atual. A troca de clínica ainda não está disponível.
           </ThemedText>
-          {appearance ? (
-            <ThemedText type="small">Neste momento, o aparelho está no modo {appearance}.</ThemedText>
-          ) : null}
-        </SettingsSection>
+        ) : null}
 
-        <SettingsSection title="Segurança">
-          <ThemedText type="small" themeColor="textSecondary">
-            Encerre a sessão neste aparelho quando terminar o atendimento.
-          </ThemedText>
-          {signOutFailed ? (
-            <ThemedText type="small" themeColor="danger">
-              Não foi possível encerrar a sessão. Tente novamente.
-            </ThemedText>
-          ) : null}
-          <PrimaryButton
-            label={leaving ? 'Saindo da conta' : 'Sair da conta'}
-            busy={leaving}
-            onPress={() => void handleSignOut()}
+        <GroupedList title="Minha conta">
+          <GroupedRow label="Nome" value={access.displayName} />
+          <GroupedRow label="Papel" value={roleLabel(access.role)} />
+          <GroupedRow label="Perfil profissional" onPress={() => openClinical('perfil')} last />
+        </GroupedList>
+
+        <GroupedList title="Minha clínica">
+          <GroupedRow label="Clínica" value={access.clinicName} />
+          <GroupedRow label="Papel nesta clínica" value={roleLabel(access.role)} last />
+        </GroupedList>
+
+        <GroupedList title="Aparência">
+          <GroupedRow
+            label="Tema"
+            detail="O aplicativo acompanha o modo claro ou escuro do aparelho."
+            last={!appearance}
           />
-        </SettingsSection>
+          {appearance ? (
+            <GroupedRow label="Estado atual" value={`Neste momento, o aparelho está no modo ${appearance}.`} last />
+          ) : null}
+        </GroupedList>
 
-        <SettingsSection title="Informações">
-          <SettingsRow label="Aplicativo" value="Prontuário Digital" />
-          <SettingsRow label="Versão" value={APP_VERSION} />
-          <ThemedText type="small" themeColor="textSecondary">
-            Odontologia e harmonização orofacial.
+        <GroupedList title="Segurança">
+          <GroupedRow
+            label="Sessão"
+            detail="Encerre a sessão neste aparelho quando terminar o atendimento."
+            last
+          />
+        </GroupedList>
+        {signOutFailed ? (
+          <ThemedText type="small" themeColor="danger">
+            Não foi possível encerrar a sessão. Tente novamente.
           </ThemedText>
-        </SettingsSection>
+        ) : null}
+        <PrimaryButton
+          label={leaving ? 'Saindo da conta' : 'Sair da conta'}
+          busy={leaving}
+          onPress={() => void handleSignOut()}
+        />
 
+        <GroupedList title="Informações">
+          <GroupedRow label="Aplicativo" value="Prontuário Digital" />
+          <GroupedRow label="Versão" value={APP_VERSION} />
+          <GroupedRow label="Área" value="Odontologia e harmonização orofacial." last />
+        </GroupedList>
+
+        <GroupedList>
+          <GroupedRow label="Ver mapa dos módulos" onPress={() => openClinical('mapa')} last />
+        </GroupedList>
       </View>
     </Screen>
   );
 }
 
-function SettingsSection({ title, children }: { title: string; children: ReactNode }) {
-  return <SectionFrame title={title}>{children}</SectionFrame>;
-}
-
 const styles = StyleSheet.create({
   stack: {
     width: '100%',
-    gap: Spacing.four,
+    gap: Space[5],
   },
 });

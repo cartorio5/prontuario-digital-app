@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   DemoAction,
-  DemoCard,
   DemoField,
   DemoHero,
   DemoMark,
@@ -13,7 +12,9 @@ import {
 } from '@/components/demonstracao/demo-parts';
 import { DocumentView, GalleryView, SignatureView, TermsView } from '@/components/clinical/specialized-views';
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { DocumentSheet } from '@/components/ui/document-sheet';
+import { TextAction } from '@/components/ui/text-action';
+import { Radius, Space } from '@/constants/theme';
 import { readyFrame } from '@/features/clinical/models';
 import { openClinical } from '@/features/demonstracao/navigation';
 import { demoDocument, demoPhotos, demoTerms } from '@/features/demonstracao/presenters';
@@ -26,8 +27,8 @@ export function DemoGallery() {
   return (
     <DemoScroll>
       <DemoMark />
-      <GalleryView {...readyFrame} photos={photos} selectedId={selectedId} onSelect={setSelectedId} />
-      <DemoQuiet label="Comparar antes e depois" onPress={() => openClinical('antes-depois')} />
+      <GalleryView {...readyFrame} photos={photos} selectedId={selectedId} onSelect={setSelectedId} onBack={() => openClinical('termos')} />
+      <TextAction label="Comparar antes e depois" onPress={() => openClinical('antes-depois')} />
     </DemoScroll>
   );
 }
@@ -39,19 +40,24 @@ export function DemoBeforeAfter() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Antes e depois" title={after ? 'Depois, ainda ilustrativo' : 'Antes, ainda ilustrativo'} detail="A troca altera só a cor do painel. Não há fotografia clínica." />
+      <DemoHero
+        kicker="Antes e depois"
+        title={after ? 'Depois, ainda ilustrativo' : 'Antes, ainda ilustrativo'}
+        detail="A troca altera só a cor do painel. Não há fotografia clínica."
+        parent="galeria"
+      />
       <View style={styles.compare}>
         <View style={[styles.panel, { backgroundColor: theme.sage }]}>
           <ThemedText type="eyebrow">Antes</ThemedText>
-          <ThemedText type="brand" themeColor="accent">
+          <ThemedText type="title" themeColor="accent">
             Volume de exemplo
           </ThemedText>
         </View>
-        <View style={[styles.panel, { backgroundColor: after ? theme.accent : theme.backgroundElement }]}>
+        <View style={[styles.panel, { backgroundColor: after ? theme.accent : theme.backgroundElement, borderColor: theme.border, borderWidth: 1 }]}>
           <ThemedText type="eyebrow" style={{ color: after ? theme.champagne : theme.text }}>
             Depois
           </ThemedText>
-          <ThemedText type="brand" style={{ color: after ? theme.onAccent : theme.accent }}>
+          <ThemedText type="title" style={{ color: after ? theme.onAccent : theme.accent }}>
             {after ? 'Realce visual' : 'Aguardando comparação'}
           </ThemedText>
         </View>
@@ -66,10 +72,10 @@ export function DemoTerms() {
     <DemoScroll>
       <DemoMark />
       <TermsView {...readyFrame} terms={demoTerms()} onOpen={(id) => openClinical(id)} onBack={() => openClinical('inicio')} />
-      <DemoQuiet label="Fotografias" onPress={() => openClinical('galeria')} />
-      <DemoQuiet label="Antes e depois" onPress={() => openClinical('antes-depois')} />
-      <DemoQuiet label="Assinatura remota" onPress={() => openClinical('assinatura-remota')} />
-      <DemoQuiet label="Auditoria documental" onPress={() => openClinical('auditoria')} />
+      <TextAction label="Fotografias" onPress={() => openClinical('galeria')} />
+      <TextAction label="Antes e depois" onPress={() => openClinical('antes-depois')} />
+      <TextAction label="Assinatura remota" onPress={() => openClinical('assinatura-remota')} />
+      <TextAction label="Auditoria documental" onPress={() => openClinical('auditoria')} />
     </DemoScroll>
   );
 }
@@ -81,7 +87,12 @@ export function DemoTermEditor() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Editor" title="Termo em rascunho" detail="As alterações desaparecem ao sair. Não existe versão publicada." />
+      <DemoHero
+        kicker="Editor"
+        title="Termo em rascunho"
+        detail="As alterações desaparecem ao sair. Não existe versão publicada."
+        parent="termos"
+      />
       <DemoField label="Texto do modelo" value={text} onChangeText={setText} multiline />
       <DemoQuiet label="Restaurar texto de demonstração" onPress={() => setText(source)} />
     </DemoScroll>
@@ -95,16 +106,21 @@ export function DemoConsent() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Consentimento" title="Leitura fictícia" detail="Marcar a ciência não gera aceite jurídico nem registra o evento." />
-      <DemoCard>
-        <ThemedText>{text}</ThemedText>
-      </DemoCard>
+      <DemoHero
+        kicker="Consentimento"
+        title="Leitura fictícia"
+        detail="Marcar a ciência não gera aceite jurídico nem registra o evento."
+        parent="termos"
+      />
+      <DocumentSheet>
+        <ThemedText type="reading">{text}</ThemedText>
+      </DocumentSheet>
       <DemoAction
         label={read ? 'Ciência visual marcada' : 'Marcar ciência apenas na tela'}
         onPress={() => setRead(true)}
       />
       {read ? <DemoNotice>A marcação ficou neste aparelho, nesta tela, sem documento assinado.</DemoNotice> : null}
-      <DemoQuiet label="Ver traço na tela" onPress={() => openClinical('assinatura')} />
+      <TextAction label="Ver traço na tela" onPress={() => openClinical('assinatura')} />
     </DemoScroll>
   );
 }
@@ -132,14 +148,28 @@ export function DemoRemoteSignature() {
     'O consultório veria o retorno visual, sem documento válido.',
   ];
   const [step, setStep] = useState(0);
+  const theme = useTheme();
 
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Assinatura remota" title={`Passo ${step + 1} de ${steps.length}`} detail="Nenhuma mensagem é disparada. A Autentique permanece para a Fase 5." />
+      <DemoHero
+        kicker="Assinatura remota"
+        title={`Passo ${step + 1} de ${steps.length}`}
+        detail="Nenhuma mensagem é disparada. A Autentique permanece para a Fase 5."
+        parent="termos"
+      />
       {steps.map((item, index) => (
-        <View key={item} style={styles.docRow}>
-          <ThemedText type="brand" themeColor={index === step ? 'jade' : 'textSecondary'}>
+        <View
+          key={item}
+          style={[
+            styles.docRow,
+            {
+              borderBottomColor: theme.border,
+              backgroundColor: index === step ? theme.sage : 'transparent',
+            },
+          ]}>
+          <ThemedText type="subtitle" themeColor={index === step ? 'jade' : 'textSecondary'}>
             {index + 1}
           </ThemedText>
           <ThemedText style={styles.docCopy}>{item}</ThemedText>
@@ -169,17 +199,23 @@ export function DemoAudit() {
     ['17/12/2026 · 09:14', 'Traço local iniciado e descartável.'],
     ['17/12/2026 · 09:15', 'Nenhum evento foi escrito na auditoria real.'],
   ];
+  const theme = useTheme();
 
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Auditoria" title="Histórico documental de exemplo" detail="A lista mostra como o rastro aparecerá. Ela não lê a tabela de auditoria." />
+      <DemoHero
+        kicker="Auditoria"
+        title="Histórico documental de exemplo"
+        detail="A lista mostra como o rastro aparecerá. Ela não lê a tabela de auditoria."
+        parent="termos"
+      />
       {rows.map(([when, what]) => (
-        <View key={when} style={styles.logLine}>
-          <ThemedText type="small" themeColor="textSecondary" style={styles.logWhen}>
+        <View key={when} style={[styles.logLine, { borderBottomColor: theme.border }]}>
+          <ThemedText type="small" themeColor="textSecondary">
             {when}
           </ThemedText>
-          <ThemedText style={styles.docCopy}>{what}</ThemedText>
+          <ThemedText>{what}</ThemedText>
         </View>
       ))}
     </DemoScroll>
@@ -187,82 +223,33 @@ export function DemoAudit() {
 }
 
 const styles = StyleSheet.create({
-  stage: {
-    minHeight: 180,
-    borderWidth: 1,
-    borderRadius: Radius.card,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.two,
-    padding: Spacing.four,
-  },
-  mosaic: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.two,
-  },
-  tile: {
-    width: 148,
-    height: 112,
-    borderWidth: 1,
-    borderRadius: Radius.card,
-    padding: Spacing.three,
-    justifyContent: 'space-between',
-  },
   docRow: {
     minHeight: 64,
     borderBottomWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: Spacing.three,
+    gap: Space[3],
+    paddingHorizontal: Space[2],
   },
   docCopy: {
     flex: 1,
-    gap: Spacing.one,
   },
   logLine: {
-    flexDirection: 'row',
-    gap: Spacing.three,
-    paddingVertical: Spacing.two,
-  },
-  logWhen: {
-    width: 168,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: Space[1],
+    paddingVertical: Space[3],
+    borderBottomWidth: 1,
   },
   compare: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: Space[2],
   },
   panel: {
     flexGrow: 1,
     flexBasis: 220,
     minHeight: 180,
     borderRadius: Radius.card,
-    padding: Spacing.four,
+    padding: Space[4],
     justifyContent: 'space-between',
-  },
-  pad: {
-    minHeight: 220,
-    borderWidth: 1,
-    borderRadius: Radius.card,
-    overflow: 'hidden',
-  },
-  ink: {
-    position: 'absolute',
-    width: 4,
-    height: 4,
-    borderRadius: Radius.pill,
-  },
-  paper: {
-    gap: Spacing.three,
-    borderWidth: 1,
-    borderRadius: Radius.control,
-    padding: Spacing.four,
   },
 });

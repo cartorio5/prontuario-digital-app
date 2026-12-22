@@ -1,55 +1,37 @@
-# QA visual — Clinical Atelier 2.0
+# QA visual — Clinical Minimal
 
-A autoavaliação abaixo não substitui a aprovação do proprietário. Notas de 0 a 5. Nenhuma tela recebe 5.
+A autoavaliação abaixo não substitui a aprovação do proprietário. A identidade vigente é Clinical Minimal.
 
-## Bloco 02.8.8 — 17/12/2026
+## Auditoria de 22/12/2026
 
-Capturas no navegador local, em `http://localhost:3000/demonstracao`. A faixa preta à direita das fotos de 390 px é a área do painel fora da viewport emulada, não um bloco da tela. Não houve teste no Samsung. Não houve os quatro modos para as 30 telas.
+Inspeção no navegador local em `http://localhost:3000`, com sessão autenticada da conta de ensaio. As 35 telas foram revistas com captura visual. Quando o navegador integrado falhou, a jornada seguiu no Chrome local.
 
-| Tela | Modo visto | Leitura |
+| Superfície | O que foi visto | Resultado |
 | --- | --- | --- |
-| Painel | 390 claro e escuro; 1024 e 1366 claros | Título completo no telefone. No desktop largo o texto cabe no cartão; a foto de 1366 corta a janela, não o cartão. |
-| Pacientes | 390 escuro | Filtros em linha rolável. A dica de busca ficou só no placeholder. |
-| Perfil | 390 escuro | Cabeçalho e estado legíveis. O ícone de pessoa é geométrico e pequeno. |
-| Prontuário | 390 claro | Alerta fictício e queixa sem corte no topo. |
-| Odontograma | 390 escuro | Coroa, raiz e rolagem horizontal. Sem overflow da página. |
-| Mapa facial | 390 escuro, com rolagem | Silhueta esquemática e lista de regiões. Não é anatomia validada. O rosto fica abaixo do aviso. |
-| Documento | 390 claro | Página desenhada, sem validade jurídica. Não é um leitor de PDF. |
-| Vazio | 390 claro | Estado vazio da lista, com ação para mostrar um exemplo. |
+| Entrar, claro e escuro | Campos na cor do tema; formulário com e-mail e senha | Aprovado |
+| Recuperar senha, claro e escuro | Aviso de envio desligado | Aprovado |
+| Acesso bloqueado | Texto de perfil ausente e botão Sair | Aprovado |
+| Sem conexão | Dado clínico fechado; retry devolveu o Início | Aprovado |
+| Início, claro e escuro | Nome, clínica, próxima atenção e agenda | Aprovado após o ajuste pontual |
+| Pacientes, claro e escuro | Busca, filtros e três fichas | Aprovado |
+| Cadastro, ficha, prontuário e registros | Copy Clinical Minimal; nada gravado | Aprovado |
+| Procedimentos e materiais | Tabela com deslize lateral em 390 | Aprovado |
+| Odontograma e mapa facial | Seleção local; aviso sem dose | Aprovado |
+| Documentos, galeria, editor e consentimento | Prévia sem PDF, foto real ou aceite jurídico | Aprovado |
+| Assinatura na tela | Traço visível; confirmar, limpar e descartar | Aprovado |
+| Assinatura remota, página documental e auditoria | Sem envio, sem PDF e sem tabela real | Aprovado |
+| Configurações, claro e escuro | Conta, clínica, tema do aparelho e saída | Aprovado |
+| Perfil profissional, mapa e estados | Copy Clinical Minimal | Aprovado |
+| Início, 768×1024 | Trilho lateral conferido na consolidação anterior | Aprovado |
 
-As outras rotas não foram fotografadas neste bloco. Continuam sem aprovação visual.
+Modo escuro: fundo `rgb(18, 20, 22)` e acento `rgb(143, 203, 191)`, iguais aos tokens `#121416` e `#8FCBBF`.
 
-## Auditoria de 17/12/2026
+## Limites desta rodada
 
-Nenhuma tela fecha 4 em todas as dimensões. O critério de encerramento pede 4 em cada uma. Traço significa que a dimensão não foi vista, e por isso a tela não está aprovada.
+- Não houve medição em aparelho Android ou iOS.
+- Não houve paisagem, texto ampliado nem teclado aberto em todas as telas.
+- O preenchimento automático real do Chrome não disparou neste perfil de auditoria, porque não havia senha salva. Os campos preenchidos permaneceram na cor do tema.
 
-| Tela | Evidência desta auditoria | Leitura |
-| --- | --- | --- |
-| Painel | Fotografia em 1366×900 | Hierarquia e cor fortes. Responsividade e foco não medidos. |
-| Mapa facial | Fotografia em 1366×900, tema escuro | Esquema oval, não ilustração. Acabamento 3. Texto do painel lateral cortado na foto. |
-| Odontograma | Fotografia em 1366×900, tema escuro | Arcada com coroa e raiz. Sem overflow do documento nessa largura. Outras larguras não vistas. |
-| Documento | Fotografia em 1366×900, tema escuro | Página desenhada, identificada como prévia. Não é um visualizador de PDF. Acabamento 3. |
-| Prontuário | Fotografia em 390×844, tema escuro | Alerta e queixa legíveis no topo. A barra inferior não entrou no quadro. |
-| Anamnese, termos, histórico, galeria | Fotografias da sessão anterior | Não repetidas nesta auditoria. Continuam sem nota 4 integral. |
-| Demais 21 telas | Sem fotografia | Não avaliadas visualmente. Não aprovadas. |
+## Histórico
 
-A tabela anterior permanece como registro da rodada de acabamento. Ela não autoriza o encerramento.
-
-Inspeção de 17/12/2026, no navegador local em `http://localhost:3000/demonstracao`:
-
-- As 30 rotas renderizaram texto próprio em 390×844 e em 1280×900. Nenhuma teve overflow horizontal no documento.
-- Fotografia da tela: prontuário no telefone, anamnese no telefone e no desktop, termos no desktop, histórico no claro e no escuro, galeria no claro.
-- Tema claro e tema escuro foram conferidos recarregando a página com o esquema do sistema. A marca “Prontuário” ficou legível nos dois: texto escuro sobre a barra clara e texto claro sobre a barra `#162421`.
-- Odontograma, mapa facial, assinatura, PDF, auditoria e as telas de estado foram lidos no DOM, sem fotografia desta rodada. Essas telas não estão aprovadas visualmente.
-
-| Área | Hierarquia | Clareza | Alinhamento | Tipo | Espaço | Cor | Navegação | Responsivo | Acessibilidade | Consistência | Acabamento |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Painel | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| Pacientes | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 4 |
-| Prontuário e registros | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 4 |
-| Odontograma | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| Mapa facial | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 4 | 3 |
-| Fotos, termos e assinatura | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 3 |
-| Estados e sistema | 3 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 4 | 3 | 3 |
-
-Ainda abaixo de 4 em pelo menos um critério: pacientes no telefone, prontuário no telefone, mapa facial, fotografias e assinatura, estados. O Galaxy A30s continua sem medição.
+As rodadas de 17/12/2026 avaliaram a demonstração isolada em Clinical Atelier. Esse registro permanece no diário. Ele não descreve o aplicativo autenticado atual.

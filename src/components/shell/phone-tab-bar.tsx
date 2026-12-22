@@ -1,10 +1,19 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 
-import { ShellMark } from '@/components/shell/shell-mark';
+import { AppIcon, type AppIconName } from '@/components/ui/app-icon';
 import { ThemedText } from '@/components/themed-text';
+import { Fonts, Touch } from '@/constants/theme';
 import { visibleDestinations } from '@/features/shell/destinations';
 import { useTheme } from '@/hooks/use-theme';
+
+const ICONS: Record<string, AppIconName> = {
+  inicio: 'home',
+  pacientes: 'people',
+  registro: 'record',
+  documentos: 'document',
+  configuracoes: 'settings',
+};
 
 export function PhoneTabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   const theme = useTheme();
@@ -38,21 +47,21 @@ export function PhoneTabBar({ state, navigateToTab, insets }: BottomTabBarProps)
               }
               navigateToTab(route.key);
             }}
-            style={({ pressed }) => [
-              styles.item,
-              {
-                backgroundColor: selected ? theme.sage : 'transparent',
-                opacity: pressed ? 0.85 : 1,
-              },
-            ]}>
+            style={({ pressed }) => [styles.item, { opacity: pressed ? 0.85 : 1 }]}>
+            <AppIcon
+              name={ICONS[destination.id] ?? 'home'}
+              color={selected ? theme.accent : theme.textSecondary}
+            />
+            <ThemedText
+              numberOfLines={2}
+              style={[styles.label, { fontFamily: Fonts.sans }]}
+              themeColor={selected ? 'accent' : 'textSecondary'}>
+              {destination.label}
+            </ThemedText>
             <View
               accessibilityElementsHidden
               style={[styles.indicator, { backgroundColor: selected ? theme.accent : 'transparent' }]}
             />
-            <ShellMark kind={destination.id} selected={selected} />
-            <ThemedText numberOfLines={1} type="smallBold" themeColor={selected ? 'accent' : 'textSecondary'}>
-              {destination.label}
-            </ThemedText>
           </Pressable>
         );
       })}
@@ -65,21 +74,28 @@ const styles = StyleSheet.create({
     position: 'relative',
     flexDirection: 'row',
     borderTopWidth: 1,
+    minHeight: Touch.tabBar,
   },
   item: {
     position: 'relative',
     flex: 1,
-    minHeight: 48,
-    minWidth: 48,
+    minHeight: Touch.tabBar,
+    minWidth: 0,
+    flexShrink: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
     paddingVertical: 8,
+    paddingHorizontal: 2,
+  },
+  label: {
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   indicator: {
-    position: 'absolute',
-    top: 0,
-    width: 28,
+    width: 18,
     height: 3,
     borderRadius: 999,
   },

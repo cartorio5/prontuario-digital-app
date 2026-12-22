@@ -85,6 +85,8 @@ describe('barra e menu', () => {
 
     const rail = StyleSheet.flatten(screen.getByLabelText('Navegação lateral').props.style);
     expect(rail.position).toBe('relative');
+    expect(rail.width).toBe(232);
+    expect(rail.flexGrow).toBe(0);
     const tab = StyleSheet.flatten(screen.getByRole('tab', { name: 'Configurações' }).props.style);
     expect(tab.minHeight).toBeGreaterThanOrEqual(48);
   });
@@ -102,7 +104,7 @@ describe('barra e menu', () => {
     await render(<PhoneTabBar {...tabProps(0)} />);
 
     const bar = StyleSheet.flatten(screen.getByLabelText('Navegação principal').props.style);
-    expect(bar.backgroundColor).toBe('#162421');
+    expect(bar.backgroundColor).toBe('#1C2024');
     spy.mockRestore();
   });
 

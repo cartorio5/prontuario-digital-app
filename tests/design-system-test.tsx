@@ -103,4 +103,17 @@ describe('componentes de base', () => {
 
     expect(screen.getByText('Conteúdo da tela')).toBeTruthy();
   });
+
+  test('mantém o preenchimento automático alinhado ao tema claro e escuro', () => {
+    const readFileSync = require('node:fs').readFileSync as (file: string, encoding: 'utf8') => string;
+    const join = require('node:path').join as (...parts: string[]) => string;
+    const css = readFileSync(join(process.cwd(), 'src/global.css'), 'utf8');
+
+    expect(css).toContain('input:-webkit-autofill');
+    expect(css).toContain('--field-fill: #ffffff');
+    expect(css).toContain('--field-fill: #1c2024');
+    expect(css).toContain('-webkit-text-fill-color: var(--field-ink)');
+    expect(css).toContain("html[data-scheme='dark']");
+    expect(css).toContain('pd-autofill-start');
+  });
 });

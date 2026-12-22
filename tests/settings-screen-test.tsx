@@ -60,7 +60,7 @@ describe('configurações', () => {
     expect(screen.getByRole('header', { name: 'Admin Ensaio' })).toBeTruthy();
     expect(screen.getByText('Clinica Ensaio')).toBeTruthy();
     expect(screen.getAllByText('Administrador').length).toBeGreaterThan(0);
-    expect(screen.getByText('Prontuário Digital')).toBeTruthy();
+    expect(screen.getAllByText('Prontuário Digital').length).toBeGreaterThan(0);
     expect(screen.getByText('0.1.0')).toBeTruthy();
     expect(screen.getByText(/acompanha o modo claro ou escuro/i)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Voltar ao início' })).toBeNull();

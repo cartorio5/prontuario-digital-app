@@ -1,11 +1,12 @@
+import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AuthButton } from '@/components/auth/auth-button';
-import { AuthField } from '@/components/auth/auth-field';
-import { AuthScreen } from '@/components/auth/auth-screen';
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { AtelierText } from '@/components/v2/atelier-text';
+import { LoginButton } from '@/components/v2/login-button';
+import { LoginCanvas } from '@/components/v2/login-canvas';
+import { LoginField } from '@/components/v2/login-field';
+import { Touch } from '@/constants/theme';
 import { GENERIC_CREDENTIAL_MESSAGE } from '@/features/auth/access';
 import { useAuth } from '@/features/auth/auth-provider';
 
@@ -53,8 +54,16 @@ export default function SignInScreen() {
   }
 
   return (
-    <AuthScreen title="Entrar" subtitle="Acesso restrito à equipe da clínica.">
-      <AuthField
+    <LoginCanvas
+      title="Entrar"
+      subtitle="Acesso restrito à equipe da clínica."
+      onSubmit={() => void handleSubmit()}
+      footer={
+        <AtelierText tone="meta" color="textSecondary" style={{ textAlign: 'center' }}>
+          O cadastro público não está disponível.
+        </AtelierText>
+      }>
+      <LoginField
         label="E-mail"
         value={email}
         onChangeText={setEmail}
@@ -63,38 +72,46 @@ export default function SignInScreen() {
         inputMode="email"
         editable={!busy}
         returnKeyType="next"
+        placeholder="Seu e-mail"
       />
-      <AuthField
+      <LoginField
         label="Senha"
         value={password}
         onChangeText={setPassword}
         error={passwordError}
         secureTextEntry
-        autoComplete="password"
+        autoComplete="current-password"
         editable={!busy}
         returnKeyType="go"
+        placeholder="Sua senha"
         onSubmitEditing={() => void handleSubmit()}
       />
       {formError ? (
-        <ThemedText accessibilityRole="alert" type="small" themeColor="danger">
+        <AtelierText accessibilityRole="alert" tone="meta" color="danger">
           {formError}
-        </ThemedText>
+        </AtelierText>
       ) : null}
-      <AuthButton label="Entrar" onPress={() => void handleSubmit()} busy={busy} />
-      <View style={styles.notes}>
-        <ThemedText type="small" themeColor="textSecondary">
-          A recuperação de senha ainda não está disponível.
-        </ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          O cadastro público não está disponível.
-        </ThemedText>
+      <View style={styles.recover}>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => router.push('/recuperar-senha')}
+          style={styles.recoverLink}>
+          <AtelierText tone="action" color="jade">
+            Recuperar senha
+          </AtelierText>
+        </Pressable>
       </View>
-    </AuthScreen>
+      <LoginButton label="Entrar" onPress={() => void handleSubmit()} busy={busy} />
+    </LoginCanvas>
   );
 }
 
 const styles = StyleSheet.create({
-  notes: {
-    gap: Spacing.one,
+  recover: {
+    alignItems: 'flex-end',
+  },
+  recoverLink: {
+    minHeight: Touch.min,
+    justifyContent: 'center',
   },
 });

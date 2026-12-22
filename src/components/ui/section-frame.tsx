@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { Radius, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 interface SectionFrameProps {
@@ -16,7 +16,6 @@ export function SectionFrame({ eyebrow, title, children }: SectionFrameProps) {
 
   return (
     <View style={[styles.frame, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
-      <View style={[styles.rule, { backgroundColor: theme.champagne }]} accessibilityElementsHidden />
       {eyebrow ? (
         <ThemedText type="eyebrow" themeColor="jade">
           {eyebrow}
@@ -35,19 +34,14 @@ export function SectionFrame({ eyebrow, title, children }: SectionFrameProps) {
 const styles = StyleSheet.create({
   frame: {
     alignSelf: 'stretch',
-    gap: Spacing.two,
+    gap: Space[2],
     borderWidth: 1,
     borderRadius: Radius.card,
-    padding: Spacing.four,
+    padding: Space[4],
     overflow: 'hidden',
-  },
-  rule: {
-    height: 3,
-    width: 36,
-    borderRadius: Radius.pill,
   },
   body: {
     alignSelf: 'stretch',
-    gap: Spacing.two,
+    gap: Space[2],
   },
 });

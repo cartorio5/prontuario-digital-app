@@ -1,13 +1,14 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 
-import { ShellMark } from '@/components/shell/shell-mark';
 import { ThemedText } from '@/components/themed-text';
-import { BrandMark } from '@/components/ui/brand-mark';
+import { AppIcon, type AppIconName } from '@/components/ui/app-icon';
+import { BrandLockup } from '@/components/v2/brand-lockup';
+import { Radius, Space, Touch } from '@/constants/theme';
 import { visibleDestinations } from '@/features/shell/destinations';
 import { useTheme } from '@/hooks/use-theme';
 
-export const TABLET_RAIL_WIDTH = 240;
+export const TABLET_RAIL_WIDTH = 232;
 
 export function TabletRail({ state, navigateToTab, insets }: BottomTabBarProps) {
   const theme = useTheme();
@@ -22,16 +23,13 @@ export function TabletRail({ state, navigateToTab, insets }: BottomTabBarProps) 
         {
           backgroundColor: theme.backgroundElement,
           borderRightColor: theme.border,
-          paddingTop: insets.top,
-          paddingBottom: insets.bottom,
+          paddingTop: insets.top + Space[4],
+          paddingBottom: insets.bottom + Space[4],
           paddingLeft: insets.left,
         },
       ]}>
       <View style={styles.brand}>
-        <BrandMark size={28} />
-        <ThemedText type="brand" themeColor="accent">
-          Prontuário
-        </ThemedText>
+        <BrandLockup compact />
       </View>
       {destinations.map((destination) => {
         const route = state.routes.find((item) => item.name === destination.routeName);
@@ -56,7 +54,22 @@ export function TabletRail({ state, navigateToTab, insets }: BottomTabBarProps) 
                 opacity: pressed ? 0.85 : 1,
               },
             ]}>
-            <ShellMark kind={destination.id} selected={selected} />
+            <View
+              accessibilityElementsHidden
+              style={[styles.mark, { backgroundColor: selected ? theme.accent : 'transparent' }]}
+            />
+            <AppIcon
+              name={
+                ({
+                  inicio: 'home',
+                  pacientes: 'people',
+                  registro: 'record',
+                  documentos: 'document',
+                  configuracoes: 'settings',
+                }[destination.id] ?? 'home') as AppIconName
+              }
+              color={selected ? theme.accent : theme.textSecondary}
+            />
             <ThemedText type="smallBold" themeColor={selected ? 'accent' : 'textSecondary'}>
               {destination.label}
             </ThemedText>
@@ -71,26 +84,35 @@ const styles = StyleSheet.create({
   rail: {
     position: 'relative',
     width: TABLET_RAIL_WIDTH,
-    flexGrow: 1,
+    flexGrow: 0,
+    flexShrink: 0,
+    alignSelf: 'stretch',
     borderRightWidth: 1,
-    paddingRight: 12,
-    paddingVertical: 16,
-    gap: 8,
+    paddingRight: Space[3],
+    gap: Space[1],
   },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingBottom: 12,
+    gap: Space[2],
+    paddingHorizontal: Space[4],
+    paddingBottom: Space[4],
   },
   item: {
-    minHeight: 48,
-    minWidth: 48,
+    minHeight: Touch.min,
+    minWidth: Touch.min,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 16,
-            borderRadius: 14,
+    gap: Space[3],
+    paddingHorizontal: Space[4],
+    borderRadius: Radius.control,
+    marginHorizontal: Space[2],
+  },
+  mark: {
+    position: 'absolute',
+    left: 0,
+    width: 3,
+    height: 22,
+    borderRadius: 999,
   },
 });

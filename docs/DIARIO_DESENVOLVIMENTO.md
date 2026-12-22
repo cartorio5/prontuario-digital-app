@@ -1,5 +1,17 @@
 # Diário de desenvolvimento
 
+## 2026-12-22 — Encerramento da Fase 2 web
+
+Execução assistida por Grok 4.7. A auditoria final está em `docs/FASE_2_AUDITORIA_FINAL.md`. O autofill real do Chrome foi confirmado no claro e no escuro. Acesso bloqueado, Sem conexão e a assinatura demonstrativa foram vistos de novo. Lint, typecheck, 99 testes, export web, Expo Doctor 20/20 e `expo install --check` passaram. O bundle público não contém as variáveis privadas do Supabase nem da Autentique. A validação nativa permanece bloqueada e não impede a entrega web. Não houve commit, push nem publicação na Vercel. A Fase 3 não foi iniciada.
+
+## 2026-12-22 — Fechamento da Fase 2
+
+Execução assistida por Grok 4.7. A auditoria final está em `docs/FASE_2_AUDITORIA_FINAL.md`. O Metro voltou a responder em `http://localhost:3000`. As 35 telas foram revistas. Acesso bloqueado, Sem conexão e o traço da assinatura foram vistos. Lint, typecheck, 99 testes, export web, Expo Doctor 20/20 e `expo install --check` passaram. A validação nativa permanece bloqueada: esta máquina não tem Android SDK, emulador nem Xcode. Não houve commit, push nem publicação na Vercel. A Fase 2 web fica apta para o aceite e para a publicação, depois da autorização. A Fase 3 não foi iniciada.
+
+## 2026-12-22 — Consolidação da Fase 2
+
+Execução assistida por Grok 4.7. A auditoria final está em `docs/FASE_2_AUDITORIA_FINAL.md`. O aplicativo autenticado foi percorrido em Clinical Minimal, no claro e no escuro, em 320, 390 e 768. Overflow, copy, trilho do tablet e documentos conflitantes foram corrigidos. Lint, typecheck, 95 testes, export web, Expo Doctor 20/20 e bundles Android e iOS passaram. Nenhum aparelho nativo foi aberto. Não houve commit, push nem publicação na Vercel. A Fase 2 fica apta para o aceite do proprietário.
+
 ## 2026-12-17 — Produção atualizada no endereço fixo
 
 Execução assistida por Grok 4.7. Publicação manual autorizada no projeto existente. Deployment `dpl_dSNLyx9Xb3ZuphDnsKnD2pJncZsH`, READY, produção, com alias https://prontuario-digital-app.vercel.app. Vercel Authentication permaneceu ativa. O acesso anônimo responde 302. A tela autenticada não foi aberta. Supabase, RLS, usuários e senhas não foram alterados. O repositório Git privado continua aguardando a conta indicada pelo proprietário.

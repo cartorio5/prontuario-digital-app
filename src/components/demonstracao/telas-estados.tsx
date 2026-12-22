@@ -3,8 +3,6 @@ import { StyleSheet, View } from 'react-native';
 
 import {
   DemoAction,
-  DemoCard,
-  DemoChip,
   DemoField,
   DemoHero,
   DemoMark,
@@ -13,7 +11,12 @@ import {
 } from '@/components/demonstracao/demo-parts';
 import { ThemedText } from '@/components/themed-text';
 import { DashboardView, PatientListView } from '@/components/clinical/structural-views';
-import { Spacing } from '@/constants/theme';
+import { FilterStrip } from '@/components/ui/filter-strip';
+import { PersonRow } from '@/components/ui/person-row';
+import { ScreenHeader } from '@/components/ui/screen-header';
+import { Radius, Shadow, Space } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { openClinical } from '@/features/demonstracao/navigation';
 import { demoDashboard, demoPatientListBase, demoPatients } from '@/features/demonstracao/presenters';
 
 export function DemoAccessPreview() {
@@ -24,14 +27,13 @@ export function DemoAccessPreview() {
         kicker="Acesso"
         title="Entrar no consultório"
         detail="Composição do login. Os campos estão inertes e não autenticam."
+        parent="mapa"
       />
-      <DemoCard>
-        <DemoField label="E-mail" value="" editable={false} hint="Use a tela Entrar para a sessão real." />
-        <DemoField label="Senha" value="" editable={false} hint="Nenhuma senha é digitada nesta prévia." />
-        <ThemedText type="small" themeColor="textSecondary">
-          O botão real de entrar permanece na rota de autenticação, com a sessão e o cofre atuais.
-        </ThemedText>
-      </DemoCard>
+      <DemoField label="E-mail" value="" editable={false} hint="Use a tela Entrar para a sessão real." />
+      <DemoField label="Senha" value="" editable={false} hint="Nenhuma senha é digitada nesta prévia." />
+      <ThemedText type="small" themeColor="textSecondary">
+        O botão real de entrar permanece na rota de autenticação, com a sessão e o cofre atuais.
+      </ThemedText>
     </DemoScroll>
   );
 }
@@ -40,6 +42,7 @@ export function DemoLoading() {
   return (
     <DemoScroll>
       <DemoMark />
+      <ScreenHeader title="Carregamento" onBack={() => openClinical('mapa')} />
       <DashboardView {...demoDashboard()} status="loading" />
     </DemoScroll>
   );
@@ -52,11 +55,12 @@ export function DemoEmpty() {
   return (
     <DemoScroll>
       <DemoMark />
+      <ScreenHeader title="Vazio" onBack={() => openClinical('mapa')} />
       <PatientListView
         {...base}
         status={filled ? 'ready' : 'empty'}
-        emptyTitle="Agenda visual livre"
-        emptyMessage="Quando não houver horários, o dia permanece aberto."
+        emptyTitle="Nada para mostrar"
+        emptyMessage="A lista ainda não tem registros."
         patients={filled ? base.patients.slice(0, 1) : []}
         query=""
         onQueryChange={() => undefined}
@@ -77,11 +81,12 @@ export function DemoError() {
   return (
     <DemoScroll>
       <DemoMark />
+      <ScreenHeader title="Erro" onBack={() => openClinical('mapa')} />
       <PatientListView
         {...base}
         status={resolved ? 'ready' : 'error'}
-        errorTitle="Não foi possível mostrar o exemplo"
-        errorMessage="Tente de novo nesta tela. A sessão real e a clínica autenticada continuam intactas."
+        errorTitle="Não foi possível mostrar esta ficha"
+        errorMessage="A leitura falhou nesta tela."
         onRetry={() => setResolved(true)}
         query=""
         onQueryChange={() => undefined}
@@ -100,25 +105,29 @@ export function DemoConfirmation() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Confirmação" title="Arquivar rascunho fictício?" detail="As duas respostas só mudam o texto desta tela." />
-      <DemoCard>
-        <ThemedText>Pessoa Rascunho deixaria de aparecer na lista visual. Nenhum cadastro existe para arquivar.</ThemedText>
-        <View style={styles.row}>
-          <View style={styles.flex}>
-            <DemoAction label="Manter na lista" onPress={() => setChoice('mantido')} />
-          </View>
-          <View style={styles.flex}>
-            <DemoAction label="Arquivar na prévia" onPress={() => setChoice('arquivado')} />
-          </View>
+      <DemoHero
+        kicker="Confirmação"
+        title="Arquivar rascunho fictício?"
+        detail="As duas respostas só mudam o texto desta tela."
+        parent="mapa"
+      />
+      <ThemedText>Pessoa Rascunho deixaria de aparecer na lista visual. Nenhum cadastro existe para arquivar.</ThemedText>
+      <View style={styles.row}>
+        <View style={styles.flex}>
+          <DemoAction label="Manter na lista" onPress={() => setChoice('mantido')} />
         </View>
-        {choice === 'mantido' ? <DemoNotice>O rascunho continuou visível. Nada foi arquivado.</DemoNotice> : null}
-        {choice === 'arquivado' ? <DemoNotice>O arquivamento foi apenas narrado. A lista fictícia segue disponível.</DemoNotice> : null}
-      </DemoCard>
+        <View style={styles.flex}>
+          <DemoAction label="Arquivar na prévia" onPress={() => setChoice('arquivado')} />
+        </View>
+      </View>
+      {choice === 'mantido' ? <DemoNotice>O rascunho continuou visível. Nada foi arquivado.</DemoNotice> : null}
+      {choice === 'arquivado' ? <DemoNotice>O arquivamento foi apenas narrado. A lista fictícia segue disponível.</DemoNotice> : null}
     </DemoScroll>
   );
 }
 
 export function DemoSearch() {
+  const theme = useTheme();
   const [query, setQuery] = useState('');
   const [focus, setFocus] = useState('Todos');
   const focuses = ['Todos', 'Harmonização', 'Odontologia', 'Avaliação'];
@@ -130,21 +139,29 @@ export function DemoSearch() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Busca" title="Encontrar na lista fictícia" detail="Filtros locais para revisar campo, chips e resultado." />
-      <DemoField label="Nome" value={query} onChangeText={setQuery} />
-      <View style={styles.row}>
-        {focuses.map((item) => (
-          <DemoChip key={item} label={item} selected={focus === item} onPress={() => setFocus(item)} />
+      <DemoHero
+        kicker="Busca"
+        title="Encontrar na lista fictícia"
+        detail="Filtros locais para revisar campo, chips e resultado."
+        parent="mapa"
+      />
+      <DemoField
+        label="Buscar pessoa fictícia"
+        value={query}
+        onChangeText={setQuery}
+        hint="Nenhum índice clínico é consultado."
+      />
+      <FilterStrip items={focuses} selected={focus} onSelect={setFocus} />
+      <View
+        style={[
+          styles.group,
+          Shadow.card,
+          { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+        ]}>
+        {people.map((person, index) => (
+          <PersonRow key={person.id} person={person} last={index === people.length - 1} />
         ))}
       </View>
-      {people.map((person) => (
-        <DemoCard key={person.id}>
-          <ThemedText type="smallBold">{person.name}</ThemedText>
-          <ThemedText type="small" themeColor="textSecondary">
-            {person.focus}
-          </ThemedText>
-        </DemoCard>
-      ))}
       {people.length === 0 ? <DemoNotice>Nenhum nome fictício ficou neste filtro.</DemoNotice> : null}
     </DemoScroll>
   );
@@ -171,13 +188,16 @@ export function DemoForm() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Formulário" title="Validação à vista" detail="Os avisos aparecem no campo. O conteúdo não sai do aparelho." />
-      <DemoCard>
-        <DemoField label="E-mail de exemplo" value={email} onChangeText={setEmail} error={errors.email} />
-        <DemoField label="Observação" value={message} onChangeText={setMessage} error={errors.message} multiline />
-        <DemoAction label="Validar formulário" onPress={validate} />
-        {done ? <DemoNotice>O formulário passou na validação visual e não foi enviado.</DemoNotice> : null}
-      </DemoCard>
+      <DemoHero
+        kicker="Formulário"
+        title="Validação à vista"
+        detail="Os avisos aparecem no campo. O conteúdo não sai do aparelho."
+        parent="mapa"
+      />
+      <DemoField label="E-mail de exemplo" value={email} onChangeText={setEmail} error={errors.email} />
+      <DemoField label="Observação" value={message} onChangeText={setMessage} error={errors.message} multiline />
+      <DemoAction label="Validar formulário" onPress={validate} />
+      {done ? <DemoNotice>O formulário passou na validação visual e não foi enviado.</DemoNotice> : null}
     </DemoScroll>
   );
 }
@@ -186,20 +206,15 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: Space[2],
   },
   flex: {
     flexGrow: 1,
     flexBasis: 180,
   },
-  loading: {
-    gap: Spacing.three,
-    paddingVertical: Spacing.four,
-  },
-  emptyWell: {
-    minHeight: 220,
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-    gap: Spacing.two,
+  group: {
+    borderWidth: 1,
+    borderRadius: Radius.card,
+    overflow: 'hidden',
   },
 });

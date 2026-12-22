@@ -1,29 +1,31 @@
-# Navegação da demonstração
+# Navegação
 
-A demonstração não repete as 30 telas na barra principal. As telas filhas abrem no fluxo.
+## Acesso
 
-## Desktop
+Quem não está autenticado vê Entrar e Recuperar senha. Conta bloqueada vai para Acesso bloqueado. Falha de rede na validação da sessão vai para Sem conexão. As rotas clínicas não abrem sem sessão autorizada.
 
-Barra lateral de 248 dp, com cinco grupos:
+## Aplicativo autenticado
 
-- Visão geral: Painel.
-- Pacientes: Lista. Cadastro e perfil abrem a partir da lista.
-- Registro clínico: Prontuário, Odontograma e Mapa facial. Anamnese, histórico, evolução, procedimentos e materiais abrem no prontuário.
-- Documentação: Fotografias e Termos. Comparação, editor, consentimento, assinatura, PDF e auditoria abrem nos documentos.
-- Sistema: Configurações e perfil profissional.
+Cinco destinos fixos:
 
-O item ativo leva um traço em verde-petróleo e fundo sálvia. Fechar a demonstração fica no pé da barra.
+1. Início — `/`
+2. Pacientes — `/pacientes`
+3. Registro — `/registro`
+4. Documentos — `/documentos`
+5. Configurações — `/configuracoes`
 
-## Celular
+No celular, barra inferior com esses cinco nomes. No tablet, a mesma lista vira barra lateral de 232 dp, com a marca. O item ativo usa fundo sálvia, traço da marca e rótulo na cor da marca.
 
-Barra inferior com Painel, Pacientes, Registro, Documentos e Mais. Mais abre o mapa das telas que não cabem na barra, inclusive estados. Telas filhas têm Voltar.
+Telas filhas não entram na barra. Abrem no fluxo e têm Voltar. Cada área da barra guarda a primeira tela daquele grupo.
 
-A barra inferior não aparece quando a largura disponível chega ao layout de tablet ou passa de 1100 dp.
+## Mapa
 
-## Aplicativo real
+`/mapa` lista Consultório, Prontuário, Documentos e Estados. No celular, o que não cabe na barra se alcança por esse mapa ou pelos links da própria tela.
 
-A sessão autenticada continua só com Início e Configurações. A demonstração não entra nessa barra.
+## Demonstração antiga
 
-## Auditoria de 17/12/2026
+`/demonstracao` redireciona para `/`. A sessão autenticada não usa mais o catálogo isolado como experiência principal.
 
-O layout autenticado declara `Tabs.Screen` para cada destino visível. Hoje são só `index` e `configuracoes`. Destinos clínicos existem na lista e estão desligados. Não há arquivos de rota para eles. A demonstração fica fora dos grupos protegidos e, sem a flag de preview e fora de desenvolvimento, redireciona para `/entrar`. A barra larga foi vista em 1366×900. A largura 390×844 foi vista só no topo do prontuário. As outras larguras pedidas, a paisagem, o texto ampliado e o teclado não foram exercitados. O aparelho físico não foi usado.
+## Auditoria de 22/12/2026
+
+O layout autenticado declara `Tabs.Screen` para os cinco destinos, o mapa e os estados. A barra inferior foi vista em 320 e 390. A barra lateral de 232 dp foi vista em 768×1024. Sem sessão, `/pacientes`, `/atelier`, `/acesso-bloqueado` e `/indisponivel` voltaram para `/entrar`. O logout em Configurações encerrou a sessão e abriu Entrar.

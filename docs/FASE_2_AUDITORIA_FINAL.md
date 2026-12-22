@@ -1,197 +1,229 @@
 # Auditoria final da Fase 2
 
-Data: 17/12/2026. Auditor: Grok 4.7. Escopo: frontend visual Clinical Atelier 2.0. Nenhuma correção de produto foi aplicada nesta auditoria. Não houve commit, push, deployment novo, migration, alteração de RLS, de usuários ou de clínicas.
+Data: 22/12/2026. Auditor: Grok 4.7. Esta é a rodada de encerramento da Fase 2 web. Não houve commit, push, publicação na Vercel, migration, alteração de RLS, de usuários ou de clínicas. A Fase 3 não foi iniciada.
+
+A auditoria de 17/12/2026 permanece como registro histórico. A inspeção das 35 telas da rodada anterior não foi reaberta. Esta rodada fechou só as pendências ainda abertas.
 
 ## 1. Resumo executivo
 
-A Fase 2 não está pronta para ser encerrada.
+A experiência **web** da Fase 2 está encerrada para aceite e publicação. O autofill real do Chrome foi confirmado nos modos claro e escuro. Acesso bloqueado, Sem conexão e a assinatura demonstrativa foram vistos de novo nesta rodada. Lint, TypeScript, 99 testes, export web, Expo Doctor 20/20 e `expo install --check` passaram. O bundle público não contém as variáveis privadas do Supabase nem da Autentique.
 
-O aplicativo compila, o lint passa e 85 testes passam. Isso prova estabilidade do que foi escrito. Não prova qualidade visual nem preparação para o prontuário real.
+A experiência **nativa** continua **não aprovada**. Esta máquina não tem Android SDK, `adb`, emulador nem Xcode. Essa limitação permanece documentada e **não bloqueia** a entrega web.
 
-As 30 telas existem como demonstração isolada. A sessão autenticada continua com Início e Configurações. Ligar o Supabase clínico nesses arquivos de demonstração misturaria dados fictícios com a interface real. A Fase 3 pode reutilizar tokens, botões e o casco de navegação. Não pode tratar `telas-*.tsx` como os módulos definitivos.
+Decisão web: **APTA para o aceite do proprietário e para a publicação**.  
+Decisão nativa: **não aprovada**.  
+Publicação: **preparada, e bloqueada até autorização explícita** de commit, push e deploy.
 
-Nenhuma tela tem nota 4 em todas as dimensões com evidência. O Samsung Galaxy A30s não foi medido. O preview protegido não foi aberto depois do login da Vercel. O proprietário não aprovou a interface.
-
-Decisão: **NÃO APROVADA**.
+O servidor local responde em `http://localhost:3000`.
 
 ## 2. Estado real do projeto
 
-- Expo SDK 58.1.3, Expo Router 58.1.0, React Native 0.88.2, React 19.3.0, pnpm 10.33.0.
-- Rotas reais: `entrar`, `recuperar-senha`, `acesso-bloqueado`, `indisponivel`, `(app)/index`, `(app)/configuracoes`, `atelier`, `demonstracao`.
-- A demonstração usa uma rota dinâmica, `demonstracao/[tela]`, não trinta arquivos.
-- Git é um repositório local, sem remote. A Fase 2 está na cópia de trabalho, fora dos três commits existentes. Nenhum `.env` está versionado.
-- `debug.log` na raiz é ruído do Crashpad e não está versionado.
+- Expo 58.1.4, Expo Router 58.1.1, React Native 0.88.2, React 19.3.0, pnpm.
+- Identidade: Clinical Minimal. Sem novo redesign nesta rodada.
+- Branch atual: `main`. Último commit publicado: `c6b171c`. Remote: `https://github.com/cartorio5/prontuario-digital-app.git`. A Fase 2 está só na cópia de trabalho.
+- Conta de ensaio usada na validação: Acesso Virgem, Clinica Ensaio, administrador. A senha não entra neste relatório.
 
-## 3. Inventário auditado
+## 3. Resultado das 35 telas
 
-As 30 identificações de `src/features/demonstracao/catalog.ts` têm função correspondente em `src/components/demonstracao/render-screen.tsx`.
+A inspeção visual das 35 telas foi concluída na rodada anterior, com captura em viewport de celular. Esta rodada não reabriu essa lista.
 
-Fotografadas nesta auditoria, no servidor local `http://localhost:3000`:
+Telas inspecionadas: 35/35. Resultado daquela inspeção: aprovadas.
 
-- Painel, 1366×900.
-- Mapa facial, 1366×900, tema escuro.
-- Odontograma, 1366×900, tema escuro. O documento não ultrapassou a largura.
-- Documento, 1366×900, tema escuro.
-- Prontuário, 390×844, tema escuro, só o topo.
+## 4. Matriz dos 37 requisitos
 
-Fotografadas na sessão de acabamento e não repetidas agora: anamnese, termos, histórico e galeria.
-
-Sem fotografia: cadastro, perfil do paciente, configurações da demonstração, perfil profissional, evolução, procedimentos, materiais, antes e depois, editor, consentimento, assinatura local, assinatura remota, auditoria, login visual, carregamento, vazio, erro, confirmação, busca e formulário. São 21 telas. Existir no código não as aprova.
-
-Larguras não exercitadas: 360×800, 412×915, 768×1024, 1024×768, 1280×900, 1920×1080. Também não houve paisagem, texto ampliado, teclado aberto nem aparelho nativo. A simulação de viewport no navegador não substitui o Samsung.
-
-## 4. Matriz visual
-
-Escala de 0 a 5. O padrão de encerramento exige 4 em cada dimensão. Traço significa dimensão não vista.
-
-| Tela | Evidência | Resultado |
+| Requisito | Status | Evidência |
 | --- | --- | --- |
-| Painel | Foto 1366×900 | Composição de consultório reconhecível. Foco e demais larguras sem medição. |
-| Mapa facial | Foto 1366×900 | Esquema geométrico. Acabamento abaixo de 4. O painel lateral aparece cortado na foto. |
-| Odontograma | Foto 1366×900 | Arcada com coroa, raiz e dente 16 selecionado. Outras larguras sem foto. |
-| Documento | Foto 1366×900 | Página desenhada e identificada como prévia. Não é um leitor de PDF. Acabamento abaixo de 4. |
-| Prontuário | Foto 390×844 | Alerta e queixa legíveis. A barra inferior ficou fora do quadro. |
-| Anamnese, termos, histórico, galeria | Fotos anteriores | Não reavaliadas agora. Não fecham 4 em tudo. |
-| Outras 21 | Sem foto | Sem nota. Fora do padrão de aprovação. |
+| Login com e-mail e senha | Aprovado | Login real e abertura do Início, inclusive com credencial preenchida pelo Chrome |
+| Recuperação sem envio | Aprovado | Aviso de recuperação inativa, sem e-mail |
+| Acesso bloqueado | Aprovado | Tela vista nesta rodada; texto de perfil ausente; botão Sair |
+| Sem conexão | Aprovado | Tela vista nesta rodada; retry restaurou o Início |
+| Proteção das rotas | Aprovado | `/pacientes` sem sessão voltou a Entrar |
+| Cinco abas | Aprovado | Barra inferior presente nas telas autenticadas |
+| Início | Aprovado | Hierarquia revista em claro e escuro |
+| Lista de pacientes | Aprovado | Foto da lista |
+| Cadastro visual | Aprovado | Foto do formulário |
+| Perfil do paciente | Aprovado | Foto da ficha |
+| Prontuário | Aprovado | Foto do índice |
+| Anamnese | Aprovado | Foto |
+| Histórico | Aprovado | Foto |
+| Evolução | Aprovado | Foto |
+| Procedimentos | Aprovado | Foto |
+| Materiais | Aprovado | Foto |
+| Odontograma | Aprovado | Foto |
+| Mapa facial | Aprovado | Foto |
+| Termos | Aprovado | Foto |
+| Galeria | Aprovado | Foto |
+| Antes e depois | Aprovado | Foto |
+| Editor | Aprovado | Foto |
+| Consentimento | Aprovado | Foto |
+| Assinatura na tela | Aprovado | Traço visível nesta rodada; confirmar, limpar e descartar |
+| Assinatura remota | Aprovado | Foto; Autentique fora |
+| Página documental | Aprovado | Foto |
+| Auditoria | Aprovado | Foto |
+| Configurações | Aprovado | Foto, vínculo da clínica e logout |
+| Perfil profissional | Aprovado | Foto |
+| Mapa dos módulos | Aprovado | Foto |
+| Estados | Aprovado | Sete fotos |
+| Logout | Aprovado | Saiu e abriu `/entrar` |
+| Tema claro e escuro | Aprovado | Login, Início, Pacientes e Configurações nos dois modos; autofill conferido nos dois modos |
+| Tablet | Aprovado | Conferido na consolidação anterior |
+| Sem persistência clínica | Aprovado | `src` só lê `usuarios_perfis` e `clinica_usuarios`; nenhum insert clínico |
+| Autentique isolada | Aprovado | `src` só cita a Fase 5; a prova permanece em `scripts/autentique-poc` |
+| Aparelho nativo | Bloqueado | Sem aparelho, `adb`, SDK Android, emulador ou macOS |
 
-Telas aprovadas no critério integral: 0. Telas reprovadas ou sem evidência suficiente: 30.
+Aprovados: 36. Parciais: 0. Reprovados: 0. Bloqueados: 1.
 
-## 5. Resultados técnicos
+## 5. Resolução das pendências desta rodada
 
-Executados nesta auditoria:
+### Autofill
 
+O Chrome da auditoria gravou a credencial de ensaio no gerenciador de senhas. Depois do logout, o próprio Chrome preencheu e-mail e senha em `/entrar`.
+
+No modo escuro, os dois campos ficaram `rgb(28, 32, 36)`, com texto `rgb(244, 246, 248)`. No modo claro, os dois campos ficaram `rgb(255, 255, 255)`, com texto `rgb(23, 37, 43)`. Os campos permaneceram em `:-webkit-autofill`. O login com esses valores abriu o Início. Os gerenciadores de senha não foram desligados.
+
+### Acesso bloqueado
+
+Não havia conta bloqueada. Nenhuma permissão de produção foi alterada.
+
+Mecanismo isolado: no Chrome da auditoria, a leitura de `usuarios_perfis` foi interceptada só naquela sessão e devolveu perfil ausente. A tela `/acesso-bloqueado` mostrou `Sua conta ainda não tem um perfil autorizado.` e o botão Sair. Nenhum dado clínico apareceu. Depois a interceptação foi desfeita.
+
+### Sem conexão
+
+Mecanismo isolado: só os pedidos ao host do Supabase foram bloqueados. O aplicativo local continuou no ar. A sessão autenticada abriu `/indisponivel` com `Sem conexão`. Não abriu ficha, agenda nem documento. Depois o bloqueio foi removido, `Tentar novamente` restaurou o Início.
+
+### Assinatura demonstrativa
+
+Na `/documentos/assinatura`, o traço contínuo apareceu no quadro, com a frase `Traço local, só nesta tela.` A confirmação mostrou `A confirmação ficou apenas nesta tela. O traço não foi guardado nem enviado.` Um novo traço foi feito com toque. Limpar e descartar zeraram o traço. A tela continua sem validade jurídica e sem persistência.
+
+## 6. Correções já incorporadas
+
+- Autofill: o CSS pinta o campo com a cor do tema claro e escuro, inclusive quando o Chrome aplica o preenchimento automático. Autocomplete da senha ficou `current-password`. O valor preenchido no documento passa para o estado da tela.
+- Login: campos com identificador e nome, formulário HTML na web, alvo de `Recuperar senha` com 48 dp.
+- Início: hierarquia pontual já revista na rodada anterior.
+- Documentos: o título do termo deixou de quebrar no meio da palavra.
+- Idioma: o documento em execução fica `pt-BR`. O HTML exportado também sai `pt-BR`.
+- Assinatura: interpolação do traço e ações explícitas de limpar, confirmar e descartar.
+- Recuperar senha: o aviso de envio desligado deixou de ser tratado como erro de campo.
+
+Nenhuma correção nova de código foi necessária nesta rodada de encerramento. O autofill real confirmou a correção já presente.
+
+## 7. Apontamentos do DevTools
+
+O painel Issues do Chrome, na tela Entrar desta rodada, não registrou apontamento. O console mostrou só o convite para instalar o React DevTools.
+
+| Apontamento | Origem | Tratamento |
+| --- | --- | --- |
+| `html lang="en"` no HTML inicial do Metro | Aplicativo, modo `web.output: "single"` | Em execução o documento fica `pt-BR`. O export de publicação já sai `pt-BR`. O HTML cru do Metro ainda nasce `en` até o JavaScript iniciar. Não bloqueia a publicação. |
+| Campo de senha fora de `<form>` | Aplicativo | Corrigido. O login web tem um formulário. |
+| Campo sem `id` ou `name` | Aplicativo | Corrigido. E-mail: `email`. Senha: `senha` / `password`. |
+| Autofill com fundo claro no tema escuro | Aplicativo / Chrome | Corrigido e confirmado com gerenciador de senhas real. |
+| Alvos de toque abaixo de 24 px | Aplicativo | Nenhum alvo abaixo de 24 px na tela Entrar da coleta anterior. `Recuperar senha` mede 48 px de altura. |
+| Fonte Inter em `fonts.googleapis.com` | Aplicativo, recurso externo | Classificado. Não foi removido para não reabrir o Design System. |
+| Botão de recarga no canto inferior | Ambiente do Metro | Fora da publicação. Não aparece no export. |
+| Aviso `NO_COLOR` / `FORCE_COLOR` | Ambiente do terminal | Fora do aplicativo. |
+| Convite do React DevTools | Ambiente de desenvolvimento | Fora do aplicativo. |
+
+## 8. Resultados técnicos
+
+Executados nesta rodada de encerramento:
+
+- `pnpm lint`: passou.
 - `pnpm typecheck`: passou.
-- `pnpm lint`: passou, sem avisos impressos.
-- `pnpm test -- --ci`: 14 suítes, 85 testes, todos passaram.
-- `pnpm run build:web`: exportou `dist`, com a rota `[tela]`.
-- `pnpm exec expo install --check`: cinco pacotes fora da faixa recomendada.
-- `pnpm dlx expo-doctor`: 19/20. `pnpm exec expo-doctor` não existe no projeto.
+- `pnpm test`: 17 suítes, 99 testes, todos passaram.
+- `pnpm build:web`: exportou `dist`, com `lang="pt-BR"`.
+- `pnpm dlx expo-doctor`: 20/20.
+- `pnpm exec expo install --check`: dependências em dia.
 
-| Pacote | Instalado | Recomendado | Risco se ficar |
-| --- | --- | --- | --- |
-| `@expo/ui` | 58.1.2 | ~58.2.0 | Baixo hoje, porque o pacote não é importado. A defasagem menor pode crescer. |
-| `expo` | 58.1.3 | ~58.1.4 | Baixo. Patch do SDK. |
-| `expo-router` | 58.1.0 | ~58.1.1 | Médio. O roteador já causou tela preta quando faltou `Tabs.Screen`. |
-| `react-native-worklets` | 0.13.0 | 0.13.3 | Médio. Afeta Reanimated. |
-| `jest-expo` | 58.0.16 | ~58.0.17 | Baixo. Só o ambiente de teste. |
+Revalidação funcional no Chrome: autofill real, login com esses valores, acesso bloqueado, Sem conexão, retry da sessão, assinatura demonstrativa e logout.
 
-Plano, se for autorizado depois: instalar exatamente essas versões com `pnpm exec expo install`, e repetir typecheck, lint, Jest, Expo Doctor, export web, bundle Android e um passe em Entrar, nas abas e em `/demonstracao`. Não ignorar a verificação no `package.json` só para obter 20/20. Nesta auditoria nada foi atualizado.
+## 9. Segurança
 
-`pnpm exec expo export --platform android --output-dir dist-android` concluiu. O artefato é `dist-android/_expo/static/js/android/entry-edc0abdcd0941cdc12ef6e115d032c87.hbc`, com 3,7 MB. Gerar o bundle não valida layout no aparelho.
+Preservado:
 
-Cobertura dos testes:
+- Login, sessão, papéis e vínculo com a clínica.
+- Proteção das rotas autenticadas.
+- Recusa de `sb_secret_` e `service_role`.
+- Recuperação desligada.
+- Autentique fora de `src`.
+- Sem persistência clínica.
+- Sem alteração de usuários, clínicas ou RLS.
 
-- Há testes de login, acesso, sessão fatiada, configuração pública, layout autenticado, Início, Configurações, casco e uma amostra da demonstração.
-- Não há teste visual das 30 telas, nem de largura, nem de tema escuro, nem de CPF, nem de módulo clínico real.
-- O teste da demonstração confere a lista de 30 identificações e uma tela de pacientes. Isso não inspeciona composição.
+O bundle web exportado nesta rodada não contém os nomes nem os valores de `SUPABASE_SERVICE_ROLE_KEY`, `AUTENTIQUE_API_TOKEN`, `AUTENTIQUE_EMAIL_TESTE`, `AUTENTIQUE_WHATSAPP_TESTE` nem `VERCEL_OIDC_TOKEN`. A URL e a chave publicável entram no bundle, como toda variável `EXPO_PUBLIC_`. As menções a `service_role` e `sb_secret_` no pacote são só a recusa do cliente e o código da biblioteca Supabase. `.env` e `.env.local` estão ignorados pelo Git. Há segredos só no ambiente local da máquina; eles não entram no aplicativo nem no lote de versionamento.
 
-Não há `TODO` nem `FIXME` em `src`. Há pacotes instalados e não importados: `@expo/ui`, `expo-glass-effect`, `expo-image`, `expo-symbols`. A galeria `atelier` continua no código e nos testes, em paralelo com a demonstração. São dois protótipos.
+A interceptação de perfil e o bloqueio do host Supabase existiram só no navegador da auditoria. Nada disso foi gravado no código nem no banco.
 
-## 6. Auditoria de segurança
+Ponto de atenção já conhecido: qualquer falha de leitura de perfil ou vínculo é tratada como falta de conexão. A interceptação da auditoria precisou devolver perfil ausente, e não um erro de consulta, para abrir Acesso bloqueado em vez de Sem conexão.
 
-Preservado e conferido no código:
+## 10. Validação nativa
 
-- Login em `/entrar`. O texto informa que o cadastro público não está disponível.
-- Recuperação de senha existe como rota e está desligada (`PASSWORD_RECOVERY_READY` é falso).
-- Logout fica em Configurações reais.
-- Sessão nativa usa SecureStore com `WHEN_UNLOCKED_THIS_DEVICE_ONLY`. Na web de desenvolvimento a sessão usa o armazenamento local.
-- Grupos `Stack.Protected` separam entrada, bloqueio, indisponibilidade e área autenticada.
-- A demonstração, quando a flag está desligada e o app não está em desenvolvimento, redireciona para `/entrar`.
-- O cliente só aceita a URL `https` de `bxqgbsunyphlfbcmmrki` e chave `sb_publishable_`. Recusa `sb_secret_` e o trecho `service_role`.
-- Papéis previstos: administrador, profissional e funcionário. O vínculo é por clínica.
-- Pessoas da demonstração são fictícias. Não há CPF, foto real nem gravação.
+Registro separado, sem bloquear a entrega web.
 
-Varredura do `dist` local desta auditoria: um arquivo contém as palavras `sb_secret_` e `service_role` como teste de recusa (`startsWith` e comparação). Nenhum arquivo contém `VERCEL_OIDC`. A chave publicável está no bundle, como toda variável `EXPO_PUBLIC_`. O valor não é impresso aqui.
+Nesta máquina:
 
-Não foi feita varredura do JavaScript publicado na Vercel, porque o acesso anônimo recebe 302. O log do build do preview, da rodada anterior, mostrou o Expo carregando um `.env` e o nome `SUPABASE_SERVICE_ROLE_KEY`. Essa variável não está nas variáveis da Vercel e o código de `src` não a lê. A pendência é confirmar o artefato remoto, não uma prova de vazamento.
+- Não há pasta `ios/` nem `android/`.
+- `adb` e `emulator` não estão no PATH.
+- Não há Android SDK em `%LOCALAPPDATA%\Android\Sdk`.
+- iOS nativo exige macOS. Esta máquina é Windows.
 
-RLS, migrations, usuários e clínicas não foram alterados.
+Nenhum ambiente nativo foi instalado.
 
-## 7. Vercel
+O que existe: export web desta rodada. Bundles Android e iOS tinham sido gerados na consolidação anterior. Isso não aprova a experiência nativa.
 
-Conferido agora, sem novo deployment:
+Para validar depois, o proprietário precisa de um destes caminhos:
 
-- Conta `andregestor`.
-- Time `andregestors-projects`.
-- Projeto `prontuario-digital-app`, id `prj_cuztrwthLJzAtBkaaihr3lGURDuT`.
-- Preview READY: https://prontuario-digital-17cf34ulu-andregestors-projects.vercel.app
-- Produção READY e anterior: https://prontuario-digital-hkavfuflz-andregestors-projects.vercel.app, no domínio https://prontuario-digital-app.vercel.app
-- Os dois endereços respondem 302 para o login da Vercel.
-- `EXPO_PUBLIC_VISUAL_DEMO` existe só em Preview.
-- Produção tem só a URL e a chave publicável do Supabase.
-- O navegador desta auditoria chegou à tela de login da Vercel e parou. Não houve digitação de credencial. Entrar, Início, Configurações, logout, `/demonstracao`, atualização e tema no preview seguem pendentes para o proprietário.
+1. Instalar o Android Studio, ligar um aparelho com depuração USB ou abrir um emulador, e então executar o app com development build. Expo Go só cobre os módulos já embutidos.
+2. Em um Mac, abrir o simulador iOS ou um iPhone com development build.
+3. Gerar development build pelo EAS quando essa etapa for autorizada. Esta rodada não executou `eas build`.
 
-## 8. Preparação para a Fase 3
+Impacto: a Fase 2 web pode ser publicada. A distribuição comercial em aparelho continua pendente dessa validação.
 
-| Módulo futuro | O que existe | O que falta antes de conectar dados |
-| --- | --- | --- |
-| Pacientes e cadastro | Lista, busca e formulário local na demonstração. Validação de três letras. | Tela real, CPF, responsável, estados de rede. O formulário não envia nada. |
-| Perfil clínico | Cartão fictício de Pessoa Exemplo. | Modelo de dados e composição que receba um paciente. |
-| Anamnese | Linhas de fato preenchidas. | Formulário de verdade, rascunho, erro e vazio. |
-| Histórico e evolução | Linha do tempo e nota que só vive na tela. | Lista paginada e gravação. A nota não é um serviço. |
-| Procedimentos e lotes | Tabelas com texto fixo. | Seleção, lote e quantidade vindos de serviço. |
-| Odontograma | Arcada selecionável, quatro estados de exemplo. | Modelo por face do dente. Dá para aproveitar o desenho, não o estado local. |
-| Mapa facial | Esquema sem dose. | Ilustração e contrato clínico. Hoje é referência visual, não mapa de aplicação. |
-| Fotografias | Painéis coloridos, sem arquivo. | Captura, permissão e comparação real. |
-| Termos e assinaturas | Texto, traço e passos narrativos. | Documento, assinatura com validade e trilha. A prévia declara que não tem valor jurídico. |
-| Auditoria | Linhas fictícias. | Eventos do banco. A fundação já tem tabela de auditoria; a tela não a consulta. |
+## 11. Git
 
-Componentes reaproveitáveis: tokens, `Screen`, botões, `EmptyState`, `ErrorState`, `LoadingState`, `SearchField`, `StatusBadge`, `SurfaceCard`, casco com `Tabs.Screen` e a lista de destinos desligados.
+A cópia de trabalho tem 63 arquivos modificados e os arquivos novos da Fase 2. Nada foi commitado.
 
-Componentes que precisam de extração ou de nova tela: tudo em `src/components/demonstracao/telas-*.tsx`. Eles importam fixtures e `openDemo`. Não recebem paciente, carregamento nem erro de rede.
+Não entram no lote:
 
-Não há Zod nem máscara de CPF no projeto.
+- `.env`, `.env.local`
+- `dist/`, `dist-android/`, `dist-ios/`, `.tmp-visual/`
+- `.cursor/`
+- `scripts/autentique-poc/saida/`
 
-## 9. Problemas priorizados
+Entram no futuro commit, quando houver autorização: código, testes, documentos, `package.json`, `pnpm-lock.yaml`, `app.json`, `.env.example`, `.gitignore`, `scripts/fix-web-lang.mjs` e `scripts/autentique-poc/` sem a pasta `saida/`.
 
-### P0
+Arquivos novos desta Fase 2 incluem `src/app/+html.tsx`, `src/components/v2/`, as rotas de estados e mapa, os testes novos e os documentos de especificação.
 
-Nenhum bloqueador novo de autenticação ou de tela preta foi encontrado. O layout autenticado declara `Tabs.Screen`.
+Não foram encontrados segredos versionáveis. `.env.example` só lista nomes de variáveis.
 
-### P1
+## 12. Publicação e rollback
 
-| Id | Onde | Descrição | Evidência | Correção | Efeito na Fase 3 |
-| --- | --- | --- | --- | --- | --- |
-| P1-01 | `src/components/demonstracao/` | A interface clínica é um protótipo acoplado a dados fictícios. | As rotas autenticadas são só Início e Configurações. Os destinos clínicos estão `enabled: false` e não têm arquivo. | Criar telas reais que recebam dados, reutilizando tokens e o casco. Manter a demonstração isolada. | Ligar Supabase direto nesses arquivos reconstrói o fluxo clínico em cima de prévia. |
-| P1-02 | Mapa, documento, estados, celular | O padrão visual de 4 em todas as dimensões não foi atingido. | Fotos desta auditoria e a matriz acima. 21 telas sem foto. | Completar composição, fotografar as 30 e repetir as larguras. | A Fase 3 herdaria telas que o proprietário ainda não aceitou. |
-| P1-03 | Preview e Samsung | Falta a homologação de quem decide. | Login da Vercel interceptou o navegador. Não há sessão nativa medida no A30s. | O proprietário abre o preview autenticado e o Expo Go no aparelho. | Sem isso a fase não encerra, mesmo com testes verdes. |
+O aplicativo local está no ar e o export web passou. A publicação em si continua dependendo de autorização.
 
-### P2
+Somente depois da autorização:
 
-| Id | Onde | Descrição | Correção |
-| --- | --- | --- | --- |
-| P2-01 | `components/ui` e `components/demonstracao` | Dois vocabulários visuais. O atelier antigo continua vivo. | A tela real usa `components/ui`. A demonstração deixa de ser a referência de implementação. |
-| P2-02 | Controles da demonstração | Foco desenhado só no login. Não há ícones. | Anel de foco nos pressables e um conjunto pequeno de ícones, se a interface passar a precisar. |
-| P2-03 | `package.json` | Quatro pacotes Expo instalados e não importados. | Decidir se saem ou se entram em uso. Não remover no escuro. |
-| P2-04 | Expo Doctor | 19/20, cinco pacotes defasados. | Aplicar o plano da seção 5 só com autorização, e regressão em seguida. |
-| P2-05 | Git | Sem remote. A fase inteira está sem commit. | Commit quando o proprietário pedir. Não é falha de tela. |
-| P2-06 | `recuperar-senha` | Rota pronta e envio desligado. | Permanece assim até o bloco de e-mail. |
-| P2-07 | Bundle publicado | O artefato da Vercel não foi lido. O log antigo citou o nome da chave de serviço no builder. | Varrer o JavaScript do preview com sessão autorizada, sem imprimir segredos. |
+1. Revisar o lote.
+2. Commit na `main`.
+3. Push de `main` para `origin`.
+4. A Vercel executa typecheck, lint, Jest e `build:web`.
+5. Conferir `https://prontuario-digital-app.vercel.app`.
 
-### P3
+Rollback: promover de novo o deployment anterior no painel da Vercel, ou reverter o commit e publicar outra vez. O rollback deve usar o deployment imediatamente anterior ao novo push.
 
-| Id | Onde | Descrição |
-| --- | --- | --- |
-| P3-01 | Larguras na demonstração | 248, 180, 148 e 220 estão fora da escala de espaço. |
-| P3-02 | `debug.log` | Ruído local do Crashpad, fora do Git. |
+Sem commit e sem push, a produção não muda.
 
-## 10. Pendências de validação manual
+## 13. Pendências remanescentes
 
-1. Entrar na Vercel como `andregestor` e abrir `/demonstracao` no preview.
-2. No mesmo preview: Entrar do aplicativo, Início, Configurações, logout, atualizar a página, tema claro e tema escuro.
-3. No Samsung Galaxy A30s, com `pnpm start` e o endereço que o Metro imprimir na hora, abrir a demonstração a partir de Início ou Configurações.
-4. Conferir barra inferior, Voltar, odontograma e mapa nesse aparelho.
-5. Aprovar ou devolver a interface por escrito.
+- Aceite visual do proprietário.
+- Validação em aparelho Android e iOS, anterior à distribuição comercial.
+- O HTML inicial do Metro ainda abre com `lang="en"` até o JavaScript iniciar. O export de publicação já sai `pt-BR`.
+- A fonte Inter continua vindo do Google Fonts.
+- Commit, push e publicação aguardam autorização.
 
-## 11. Parecer final
+Nenhuma dessas pendências impede o fechamento da entrega web.
 
-**NÃO APROVADA**.
+## 14. Parecer
 
-O frontend de demonstração é navegável e o núcleo de autenticação está de pé. Isso não basta para sair da Fase 2. Faltam a qualidade visual comprovada nas 30 telas, a medição no aparelho, a abertura autenticada do preview e uma camada de interface clínica separada dos fixtures. A Fase 3 não deve começar em cima desta auditoria.
+A Fase 2 web está **pronta para o aceite e para a publicação**, assim que o proprietário autorizar commit, push e deploy.
 
-Sequência sugerida, sem executar agora:
+A Fase 2 **não está encerrada por completo no nativo**, porque nenhum aparelho Android ou iOS pôde ser aberto nesta máquina.
 
-1. Homologação do proprietário no preview e no Samsung.
-2. Acabamento das telas abaixo de 4, com fotografia de todas.
-3. Extração dos componentes clínicos para fora da demonstração.
-4. Só então o primeiro módulo real, ainda sem declarar o produto pronto para consultório.
+A Fase 3 não foi iniciada.

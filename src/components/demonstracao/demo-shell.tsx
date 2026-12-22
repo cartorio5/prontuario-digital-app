@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
 import { ThemedText } from '@/components/themed-text';
+import { BrandLockup } from '@/components/v2/brand-lockup';
 import { Radius, Spacing } from '@/constants/theme';
 import { PRIMARY_NAV, type DemoScreenId } from '@/features/demonstracao/catalog';
 import { closeDemo, openDemo, openDemoMap } from '@/features/demonstracao/navigation';
@@ -44,10 +45,8 @@ function Sidebar() {
   return (
     <View style={[styles.sidebar, { backgroundColor: theme.backgroundElement, borderRightColor: theme.border }]}>
       <View style={styles.brand}>
-        <ThemedText key={scheme ?? 'light'} type="brand" style={{ color: theme.text }}>
-          Prontuário
-        </ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
+        <BrandLockup compact />
+        <ThemedText key={scheme ?? 'light'} type="small" themeColor="textSecondary">
           Demonstração visual
         </ThemedText>
       </View>

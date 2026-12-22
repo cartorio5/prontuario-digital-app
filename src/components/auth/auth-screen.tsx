@@ -12,9 +12,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BrandMark } from '@/components/ui/brand-mark';
-import { SurfaceCard } from '@/components/ui/surface-card';
-import { Spacing } from '@/constants/theme';
+import { Fonts, Space } from '@/constants/theme';
 import { getDeviceLayout, type HomeLayout } from '@/lib/layout';
+import { useTheme } from '@/hooks/use-theme';
 
 interface AuthScreenProps {
   title: string;
@@ -30,9 +30,10 @@ export function AuthScreen({ title, subtitle, children }: AuthScreenProps) {
   const { width, height } = useWindowDimensions();
   const layout = getDeviceLayout(width, height);
   const tablet = layout === 'tablet';
+  const theme = useTheme();
 
   return (
-    <ThemedView testID="auth-screen" style={styles.screen}>
+    <ThemedView testID="auth-screen" style={[styles.screen, { backgroundColor: theme.background }]}>
       <SafeAreaView style={styles.screen} edges={['top', 'right', 'bottom', 'left']}>
         <KeyboardAvoidingView
           testID="auth-keyboard"
@@ -44,26 +45,26 @@ export function AuthScreen({ title, subtitle, children }: AuthScreenProps) {
             contentContainerStyle={[
               styles.content,
               {
-                paddingHorizontal: tablet ? Spacing.five : Spacing.three,
-                paddingVertical: tablet ? Spacing.five : Spacing.four,
+                paddingHorizontal: tablet ? Space[6] : Space[4],
+                paddingVertical: tablet ? Space[8] : Space[6],
               },
             ]}>
             <View
               testID="auth-panel"
               style={[styles.panel, { maxWidth: authContentMaxWidth(layout) }]}>
               <View style={styles.identity}>
-                <BrandMark />
-                <ThemedText type="brand" themeColor="accent">
+                <BrandMark size={32} />
+                <ThemedText type="smallBold" themeColor="accent">
                   Prontuário Digital
                 </ThemedText>
               </View>
               <View style={styles.heading}>
-                <ThemedText accessibilityRole="header" style={styles.title}>
+                <ThemedText accessibilityRole="header" style={[styles.title, { fontFamily: Fonts.sans }]}>
                   {title}
                 </ThemedText>
                 <ThemedText themeColor="textSecondary">{subtitle}</ThemedText>
               </View>
-              <SurfaceCard style={styles.form}>{children}</SurfaceCard>
+              <View style={styles.form}>{children}</View>
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
@@ -83,25 +84,24 @@ const styles = StyleSheet.create({
   panel: {
     width: '100%',
     alignSelf: 'center',
-    gap: Spacing.four,
+    gap: Space[6],
   },
   identity: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.two,
+    gap: Space[3],
   },
   heading: {
-    gap: Spacing.one,
+    gap: Space[2],
   },
   title: {
     fontSize: 32,
-    lineHeight: 40,
-    fontWeight: 600,
+    lineHeight: 38,
+    fontWeight: '600',
   },
   form: {
     alignSelf: 'stretch',
     width: '100%',
-    alignItems: 'stretch',
-    gap: Spacing.three,
+    gap: Space[4],
   },
 });

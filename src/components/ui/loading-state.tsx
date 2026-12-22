@@ -1,10 +1,8 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { SkeletonBlock } from '@/components/ui/skeleton-block';
-import { SurfaceCard } from '@/components/ui/surface-card';
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Space } from '@/constants/theme';
 
 interface LoadingStateProps {
   label?: string;
@@ -18,27 +16,25 @@ export function LoadingState({
   label = DEFAULT_LABEL,
   detail = DEFAULT_DETAIL,
 }: LoadingStateProps) {
-  const theme = useTheme();
-
   return (
-    <SurfaceCard accessibilityRole="progressbar" accessibilityLabel={label}>
-      <ActivityIndicator color={theme.accent} />
-      <View style={styles.bars}>
-        <SkeletonBlock width="72%" />
-        <SkeletonBlock width="100%" />
-        <SkeletonBlock width="84%" />
-      </View>
+    <View accessibilityRole="progressbar" accessibilityLabel={label} style={styles.card}>
+      <SkeletonBlock width="42%" height={18} />
+      <SkeletonBlock width="88%" height={28} />
+      <SkeletonBlock width="100%" height={72} />
+      <SkeletonBlock width="100%" height={64} />
+      <SkeletonBlock width="100%" height={64} />
       <ThemedText type="smallBold">{label}</ThemedText>
       <ThemedText type="small" themeColor="textSecondary">
         {detail}
       </ThemedText>
-    </SurfaceCard>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bars: {
+  card: {
     alignSelf: 'stretch',
-    gap: Spacing.two,
+    gap: Space[3],
+    paddingVertical: Space[2],
   },
 });

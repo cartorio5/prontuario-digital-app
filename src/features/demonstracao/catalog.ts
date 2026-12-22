@@ -14,7 +14,7 @@ export const DEMO_DESTINATIONS = [
   { id: 'pacientes', title: 'Pacientes', group: 'Consultório', summary: 'Busca, filtros e cartões fictícios.' },
   { id: 'paciente-novo', title: 'Cadastro de paciente', group: 'Consultório', summary: 'Formulário local, sem envio.' },
   { id: 'paciente', title: 'Perfil do paciente', group: 'Consultório', summary: 'Cabeçalho, dados e linha do tempo.' },
-  { id: 'configuracoes', title: 'Configurações', group: 'Consultório', summary: 'Preferências visuais do consultório exemplo.' },
+  { id: 'configuracoes', title: 'Configurações', group: 'Consultório', summary: 'Conta, clínica, aparência do aparelho e saída.' },
   { id: 'perfil', title: 'Perfil profissional', group: 'Consultório', summary: 'Identidade profissional fictícia.' },
   { id: 'prontuario', title: 'Prontuário', group: 'Prontuário', summary: 'Visão geral clínica demonstrativa.' },
   { id: 'anamnese', title: 'Anamnese', group: 'Prontuário', summary: 'Seções e campos do futuro formulário.' },

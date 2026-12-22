@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   input: {
-    minHeight: 48,
+    minHeight: 52,
     borderWidth: 1,
     borderRadius: Radius.control,
     paddingHorizontal: Spacing.three,

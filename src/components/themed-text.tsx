@@ -1,6 +1,6 @@
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
-import { Fonts, ThemeColor } from '@/constants/theme';
+import { Fonts, TypeScale, type ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
@@ -14,54 +14,73 @@ export type ThemedTextProps = TextProps & {
     | 'linkPrimary'
     | 'code'
     | 'brand'
-    | 'eyebrow';
+    | 'eyebrow'
+    | 'meta'
+    | 'reading';
   themeColor?: ThemeColor;
 };
 
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const theme = useTheme();
 
-  return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
+  return (
+    <Text
+      maxFontSizeMultiplier={1.4}
+      style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]}
+      {...rest}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
   small: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: TypeScale.meta.fontSize,
+    lineHeight: TypeScale.meta.lineHeight,
     fontWeight: 500,
   },
   smallBold: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: TypeScale.meta.fontSize,
+    lineHeight: TypeScale.meta.lineHeight,
     fontWeight: 700,
   },
   default: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: TypeScale.body.fontSize,
+    lineHeight: TypeScale.body.lineHeight,
+    fontWeight: 500,
+  },
+  reading: {
+    fontSize: TypeScale.reading.fontSize,
+    lineHeight: TypeScale.reading.lineHeight,
     fontWeight: 500,
   },
   title: {
-    fontSize: 28,
-    lineHeight: 34,
-    fontWeight: 600,
+    fontFamily: Fonts.sans,
+    fontSize: TypeScale.title.fontSize,
+    lineHeight: TypeScale.title.lineHeight,
+    fontWeight: 700,
   },
   subtitle: {
-    fontSize: 20,
-    lineHeight: 28,
+    fontSize: TypeScale.subtitle.fontSize,
+    lineHeight: TypeScale.subtitle.lineHeight,
     fontWeight: 600,
   },
   brand: {
-    fontFamily: Fonts.serif,
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: 600,
+    fontFamily: Fonts.sans,
+    fontSize: TypeScale.title.fontSize,
+    lineHeight: TypeScale.title.lineHeight,
+    fontWeight: 700,
   },
   eyebrow: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: TypeScale.caption.fontSize,
+    lineHeight: TypeScale.caption.lineHeight,
     fontWeight: 700,
     letterSpacing: 1.1,
     textTransform: 'uppercase',
+  },
+  meta: {
+    fontSize: TypeScale.meta.fontSize,
+    lineHeight: TypeScale.meta.lineHeight,
+    fontWeight: 500,
   },
   link: {
     lineHeight: 30,

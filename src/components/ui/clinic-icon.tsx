@@ -6,7 +6,7 @@ import { useTheme } from '@/hooks/use-theme';
 export type ClinicIconName = 'person' | 'record' | 'calendar' | 'document' | 'alert';
 
 /**
- * Marcas geométricas do Clinical Atelier. Funcionam em Android, iOS e web
+ * Marcas geométricas do Clinical Minimal. Funcionam em Android, iOS e web
  * sem fonte de ícone externa.
  */
 export function ClinicIcon({ name }: { name: ClinicIconName }) {

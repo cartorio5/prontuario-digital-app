@@ -31,6 +31,8 @@ export default function AuthorizedLayout() {
             options={{ title: destination.label }}
           />
         ))}
+        <Tabs.Screen name="mapa" options={{ href: null, title: 'Mapa' }} />
+        <Tabs.Screen name="estados/[estado]" options={{ href: null, title: 'Estado' }} />
       </Tabs>
     </ShellEdgesProvider>
   );

@@ -49,7 +49,7 @@ export function AuthButton({
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
+    minHeight: 52,
     minWidth: 48,
     borderRadius: Radius.control,
     paddingHorizontal: Spacing.three,

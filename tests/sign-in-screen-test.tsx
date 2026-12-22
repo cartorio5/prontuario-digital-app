@@ -79,9 +79,8 @@ describe('tela entrar', () => {
     expect(view.getByLabelText('E-mail')).toBeTruthy();
     expect(view.getByLabelText('Senha')).toBeTruthy();
     expect(view.getByRole('button', { name: 'Entrar' })).toBeTruthy();
-    expect(view.getByText('A recuperação de senha ainda não está disponível.')).toBeTruthy();
+    expect(view.getByRole('link', { name: 'Recuperar senha' })).toBeTruthy();
     expect(view.getByText('O cadastro público não está disponível.')).toBeTruthy();
-    expect(view.queryByRole('link')).toBeNull();
     expect(view.queryByText('Esqueci a senha')).toBeNull();
     expect(view.queryByText('Criar conta')).toBeNull();
     expect(view.queryByText('Cadastrar')).toBeNull();
@@ -158,6 +157,7 @@ describe('tela entrar', () => {
     expect(email.props.keyboardType).toBe('email-address');
     expect(email.props.autoCapitalize).toBe('none');
     expect(email.props.autoComplete).toBe('email');
+    expect(view.getByLabelText('Senha').props.autoComplete).toBe('current-password');
     expect(StyleSheet.flatten(email.props.style).minHeight).toBeGreaterThanOrEqual(48);
 
     const reveal = view.getByRole('button', { name: 'Mostrar senha' });
@@ -176,7 +176,7 @@ describe('tela entrar', () => {
     const view = await renderSignIn();
 
     expect(StyleSheet.flatten(view.getByTestId('auth-screen').props.style).backgroundColor).toBe(
-      '#F7F6F1',
+      '#F7F8FA',
     );
     await act(async () => {
       fireEvent(view.getByLabelText('E-mail'), 'focus');
@@ -189,10 +189,10 @@ describe('tela entrar', () => {
     const view = await renderSignIn();
 
     expect(StyleSheet.flatten(view.getByTestId('auth-screen').props.style).backgroundColor).toBe(
-      '#0C1614',
+      '#121416',
     );
     expect(StyleSheet.flatten(view.getByLabelText('E-mail').props.style).backgroundColor).toBe(
-      '#162421',
+      '#1C2024',
     );
     spy.mockRestore();
   });

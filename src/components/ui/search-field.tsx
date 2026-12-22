@@ -1,7 +1,8 @@
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { AppIcon } from '@/components/ui/app-icon';
+import { Radius, Shadow, Space, Touch } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 interface SearchFieldProps {
@@ -17,23 +18,27 @@ export function SearchField({ label, value, onChangeText, placeholder }: SearchF
   return (
     <View style={styles.field}>
       <ThemedText type="smallBold">{label}</ThemedText>
-      <TextInput
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        placeholderTextColor={theme.textSecondary}
-        accessibilityLabel={label}
-        autoCapitalize="none"
-        autoCorrect={false}
+      <View
         style={[
-          styles.input,
+          styles.control,
+          Shadow.card,
           {
-            color: theme.text,
-            backgroundColor: theme.background,
+            backgroundColor: theme.backgroundElement,
             borderColor: theme.border,
           },
-        ]}
-      />
+        ]}>
+        <AppIcon name="search" size={20} color={theme.jade} />
+        <TextInput
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          placeholderTextColor={theme.textSecondary}
+          accessibilityLabel={label}
+          autoCapitalize="none"
+          autoCorrect={false}
+          style={[styles.input, { color: theme.text }]}
+        />
+      </View>
     </View>
   );
 }
@@ -41,13 +46,20 @@ export function SearchField({ label, value, onChangeText, placeholder }: SearchF
 const styles = StyleSheet.create({
   field: {
     alignSelf: 'stretch',
-    gap: Spacing.one,
+    gap: Space[2],
   },
-  input: {
-    minHeight: 48,
+  control: {
+    minHeight: Touch.field,
     borderWidth: 1,
     borderRadius: Radius.control,
-    paddingHorizontal: Spacing.three,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space[2],
+    paddingHorizontal: Space[4],
+  },
+  input: {
+    flex: 1,
+    minHeight: Touch.field,
     fontSize: 16,
   },
 });

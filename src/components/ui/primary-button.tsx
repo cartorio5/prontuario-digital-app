@@ -1,7 +1,8 @@
-import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { AppIcon } from '@/components/ui/app-icon';
+import { Radius, Spacing, Touch } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 interface PrimaryButtonProps {
@@ -30,23 +31,31 @@ export function PrimaryButton({ label, onPress, disabled = false, busy = false }
         },
       ]}>
       {busy ? <ActivityIndicator color={theme.onAccent} /> : null}
-      <ThemedText type="smallBold" style={{ color: theme.onAccent }}>
+      <ThemedText type="smallBold" style={{ color: theme.onAccent, fontSize: 16, lineHeight: 22 }}>
         {label}
       </ThemedText>
+      {!busy ? (
+        <View style={styles.arrow}>
+          <AppIcon name="arrow" size={18} color={theme.onAccent} />
+        </View>
+      ) : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
+    minHeight: Touch.field,
     minWidth: 48,
-    borderRadius: Radius.control,
+    borderRadius: Radius.card,
     paddingHorizontal: Spacing.three,
     alignSelf: 'stretch',
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
     gap: Spacing.two,
+  },
+  arrow: {
+    marginLeft: 2,
   },
 });

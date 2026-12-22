@@ -2,7 +2,8 @@ import { useSyncExternalStore } from 'react';
 import { Appearance, type ColorSchemeName } from 'react-native';
 
 let clientScheme: ColorSchemeName = 'light';
-let hasResolvedClientScheme = false;
+const listeners = new Set<() => void>();
+let watching = false;
 
 function readSystemScheme(): ColorSchemeName {
   if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
@@ -12,32 +13,40 @@ function readSystemScheme(): ColorSchemeName {
   return Appearance.getColorScheme() === 'dark' ? 'dark' : 'light';
 }
 
+function emitSchemeChange() {
+  const next = readSystemScheme();
+  if (next === clientScheme) {
+    return;
+  }
+
+  clientScheme = next;
+  listeners.forEach((listener) => listener());
+}
+
+function ensureWatching() {
+  if (watching || typeof window === 'undefined') {
+    return;
+  }
+
+  watching = true;
+  clientScheme = readSystemScheme();
+
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  media.addEventListener('change', emitSchemeChange);
+  Appearance.addChangeListener(emitSchemeChange);
+}
+
 function subscribe(onStoreChange: () => void) {
-  const publish = () => {
-    const next = readSystemScheme();
-    if (hasResolvedClientScheme && next === clientScheme) {
-      return;
-    }
-    hasResolvedClientScheme = true;
-    clientScheme = next;
-    onStoreChange();
-  };
-
-  const subscription = Appearance.addChangeListener(publish);
-  const media = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  media?.addEventListener('change', publish);
-  const frame = requestAnimationFrame(publish);
-
+  ensureWatching();
+  listeners.add(onStoreChange);
   return () => {
-    cancelAnimationFrame(frame);
-    subscription.remove();
-    media?.removeEventListener('change', publish);
+    listeners.delete(onStoreChange);
   };
 }
 
 function getClientSnapshot(): ColorSchemeName {
+  ensureWatching();
   clientScheme = readSystemScheme();
-  hasResolvedClientScheme = true;
   return clientScheme;
 }
 

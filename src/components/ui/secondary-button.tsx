@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { Radius, Spacing, Touch } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 interface SecondaryButtonProps {
@@ -37,10 +37,10 @@ export function SecondaryButton({ label, onPress, disabled = false }: SecondaryB
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 48,
+    minHeight: Touch.field,
     minWidth: 48,
     borderWidth: 1,
-    borderRadius: Radius.control,
+    borderRadius: Radius.card,
     paddingHorizontal: Spacing.three,
     alignSelf: 'stretch',
     alignItems: 'center',

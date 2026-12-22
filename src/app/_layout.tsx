@@ -2,16 +2,31 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AccessCover } from '@/components/auth/access-cover';
+import { Colors } from '@/constants/theme';
 import { useAuth, AuthProvider } from '@/features/auth/auth-provider';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') {
+      return;
+    }
+
+    const scheme = colorScheme === 'dark' ? 'dark' : 'light';
+    const palette = Colors[scheme];
+    document.documentElement.lang = 'pt-BR';
+    document.documentElement.dataset.scheme = scheme;
+    document.documentElement.style.colorScheme = scheme;
+    document.documentElement.style.setProperty('--field-fill', palette.backgroundElement);
+    document.documentElement.style.setProperty('--field-ink', palette.text);
+  }, [colorScheme]);
 
   return (
     <SafeAreaProvider>

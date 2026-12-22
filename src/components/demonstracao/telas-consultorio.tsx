@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import {
   DemoAction,
-  DemoCard,
   DemoField,
   DemoHero,
   DemoMark,
@@ -14,10 +13,15 @@ import {
 } from '@/components/demonstracao/demo-parts';
 import { DashboardView, PatientListView, PatientProfileView } from '@/components/clinical/structural-views';
 import { ThemedText } from '@/components/themed-text';
-import { Radius, Spacing } from '@/constants/theme';
+import { DocumentSheet } from '@/components/ui/document-sheet';
+import { GroupedList, GroupedRow } from '@/components/ui/grouped-list';
+import { IndexRow } from '@/components/ui/index-row';
+import { TextAction } from '@/components/ui/text-action';
+import { Space } from '@/constants/theme';
 import { DEMO_DESTINATIONS, demoGroups, type DemoScreenId } from '@/features/demonstracao/catalog';
 import { openClinical } from '@/features/demonstracao/navigation';
 import { demoDashboard, demoPatientListBase, demoProfile } from '@/features/demonstracao/presenters';
+import { useTheme } from '@/hooks/use-theme';
 
 export function DemoDashboard() {
   const model = demoDashboard();
@@ -58,6 +62,9 @@ export function DemoPatients() {
         onCreatePatient={() => openClinical('paciente-novo')}
         onBack={() => openClinical('inicio')}
       />
+      <TextAction label="Ver carregamento" onPress={() => openClinical('carregamento')} />
+      <TextAction label="Ver vazio" onPress={() => openClinical('vazio')} />
+      <TextAction label="Ver erro" onPress={() => openClinical('erro')} />
     </DemoScroll>
   );
 }
@@ -81,15 +88,21 @@ export function DemoPatientForm() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Cadastro" title="Nova ficha visual" detail="O botão apenas valida a tela. O Supabase não recebe este formulário." parent="pacientes" />
-      <DemoCard>
-        <DemoField label="Nome fictício" value={name} onChangeText={setName} error={error} />
-        <DemoField label="Motivo da visita" value={reason} onChangeText={setReason} hint="Campo livre, só nesta sessão de tela." />
-        <DemoAction label="Simular cadastro" onPress={simulate} />
-        {done ? (
-          <DemoNotice>{`${name.trim()} não foi cadastrado. A validação ficou apenas na tela.`}</DemoNotice>
-        ) : null}
-      </DemoCard>
+      <DemoHero
+        kicker="Cadastro"
+        title="Nova ficha visual"
+        detail="O botão apenas valida a tela. O Supabase não recebe este formulário."
+        parent="pacientes"
+      />
+      <DemoField label="Nome fictício" value={name} onChangeText={setName} error={error} />
+      <DemoField
+        label="Motivo da visita"
+        value={reason}
+        onChangeText={setReason}
+        hint="Campo livre, só nesta sessão de tela."
+      />
+      <DemoAction label="Simular cadastro" onPress={simulate} />
+      {done ? <DemoNotice>{`${name.trim()} não foi cadastrado. A validação ficou apenas na tela.`}</DemoNotice> : null}
     </DemoScroll>
   );
 }
@@ -114,44 +127,55 @@ export function DemoSettingsPreview() {
         title="Consultório exemplo"
         detail="Estas preferências não alteram a sessão real nem a clínica autenticada."
       />
-      <DemoCard>
-        <ThemedText type="smallBold">Aparência</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          Claro marfim ou escuro profundo, seguindo o aparelho. O champanhe permanece só como detalhe.
-        </ThemedText>
-      </DemoCard>
-      <DemoCard>
-        <ThemedText type="smallBold">Agenda visual</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          Intervalo de exemplo: 30 minutos. Nenhum horário é publicado.
-        </ThemedText>
-      </DemoCard>
-      <DemoCard>
-        <ThemedText type="smallBold">Sessão real</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          Sair da conta continua apenas em Configurações do aplicativo autenticado.
-        </ThemedText>
-      </DemoCard>
+      <GroupedList title="Aparência">
+        <GroupedRow
+          label="Tema"
+          detail="O aplicativo acompanha o modo claro ou escuro do aparelho."
+          last
+        />
+      </GroupedList>
+      <GroupedList title="Agenda visual">
+        <GroupedRow label="Intervalo" detail="Intervalo de exemplo: 30 minutos. Nenhum horário é publicado." last />
+      </GroupedList>
+      <GroupedList title="Sessão real">
+        <GroupedRow
+          label="Saída"
+          detail="Sair da conta continua apenas em Configurações do aplicativo autenticado."
+          last
+        />
+      </GroupedList>
     </DemoScroll>
   );
 }
 
 export function DemoProfessionalProfile() {
+  const theme = useTheme();
+
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Profissional exemplo" title="Profissional Exemplo" detail="CRO demonstrativo EX-0000. Esta identidade não representa um conselho real." />
+      <DemoHero
+        kicker="Profissional exemplo"
+        title="Profissional Exemplo"
+        detail="CRO demonstrativo EX-0000. Esta identidade não representa um conselho real."
+        parent="configuracoes"
+      />
       <View style={styles.metrics}>
         <DemoMetric value="HOF" label="Harmonização visual" />
         <DemoMetric value="ODONTO" label="Avaliação de arcada" />
       </View>
-      <DemoCard>
+      <DocumentSheet>
         <ThemedText type="smallBold">Assinatura visual</ThemedText>
-        <ThemedText type="brand">Profissional Exemplo</ThemedText>
+        <ThemedText type="title">Profissional Exemplo</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           O traço abaixo é decorativo e não assina documento.
         </ThemedText>
-      </DemoCard>
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.signatureStroke, { backgroundColor: theme.accent }]}
+        />
+      </DocumentSheet>
     </DemoScroll>
   );
 }
@@ -160,21 +184,38 @@ export function DemoIndex() {
   return (
     <DemoScroll>
       <DemoMark />
-      <DemoHero kicker="Mapa" title="Todo o aplicativo visual" detail="Escolha um módulo. Cada tela é uma composição, não uma promessa vazia." />
+      <DemoHero
+        kicker="Mapa"
+        title="Todo o aplicativo visual"
+        detail="Escolha um módulo. Cada tela é uma composição, não uma promessa vazia."
+        parent="inicio"
+      />
       {demoGroups().map((group) => (
         <DemoSection key={group} title={group}>
           {DEMO_DESTINATIONS.filter((item) => item.group === group).map((item) => (
-            <Pressable key={item.id} accessibilityRole="button" onPress={() => openClinical(item.id)}>
-              <DemoCard>
-                <ThemedText type="smallBold">{item.title}</ThemedText>
-                <ThemedText type="small" themeColor="textSecondary">
-                  {item.summary}
-                </ThemedText>
-              </DemoCard>
-            </Pressable>
+            <IndexRow
+              key={item.id}
+              label={item.title}
+              detail={item.summary}
+              onPress={() => openClinical(item.id)}
+            />
           ))}
         </DemoSection>
       ))}
+      <DemoSection title="Preferências da demonstração">
+        <GroupedList>
+          <GroupedRow
+            label="Aparência"
+            detail="O aplicativo acompanha o modo claro ou escuro do aparelho."
+          />
+          <GroupedRow label="Agenda visual" detail="Intervalo de exemplo: 30 minutos. Nenhum horário é publicado." />
+          <GroupedRow
+            label="Sessão real"
+            detail="Sair da conta continua apenas em Configurações do aplicativo autenticado."
+            last
+          />
+        </GroupedList>
+      </DemoSection>
     </DemoScroll>
   );
 }
@@ -183,57 +224,13 @@ const styles = StyleSheet.create({
   metrics: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: Space[4],
   },
-  split: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.three,
-  },
-  personRow: {
-    minHeight: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.two,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.two,
-  },
-  row: {
-    flexDirection: 'row',
-    gap: Spacing.three,
-    alignItems: 'center',
-  },
-  flex: {
-    flex: 1,
-    gap: Spacing.one,
-  },
-  initials: {
-    width: 48,
-    height: 48,
-    borderWidth: 1,
-    borderRadius: Radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  initialsLarge: {
-    width: 72,
-    height: 72,
-  },
-  timeline: {
-    flexDirection: 'row',
-    gap: Spacing.three,
-    alignItems: 'flex-start',
-  },
-  dot: {
-    width: 10,
-    height: 10,
-    marginTop: 6,
-    borderRadius: Radius.pill,
+  signatureStroke: {
+    width: 168,
+    height: 2,
+    borderRadius: 999,
+    marginTop: Space[2],
   },
 });
 

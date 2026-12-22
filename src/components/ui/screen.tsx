@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, useWindow
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { useShellEdges } from '@/components/shell/shell-edges';
-import { Spacing } from '@/constants/theme';
+import { Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { getDeviceLayout, getHomeContentMaxWidth } from '@/lib/layout';
 
@@ -25,8 +25,9 @@ export function Screen({ children, scroll = false, avoidKeyboard = false, edges 
     styles.content,
     {
       maxWidth: getHomeContentMaxWidth(layout),
-      paddingHorizontal: isTablet ? Spacing.five : Spacing.three,
-      paddingVertical: isTablet ? Spacing.five : Spacing.four,
+      paddingHorizontal: isTablet ? Space[6] : Space[5],
+      paddingTop: isTablet ? Space[6] : Space[5],
+      paddingBottom: isTablet ? Space[8] : Space[16],
     },
   ];
 
@@ -68,5 +69,7 @@ const styles = StyleSheet.create({
   content: {
     alignSelf: 'center',
     flexGrow: 1,
+    width: '100%',
+    maxWidth: '100%',
   },
 });

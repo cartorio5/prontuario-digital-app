@@ -1,76 +1,37 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { AsyncFrameView } from '@/components/clinical/async-frame';
 import { ThemedText } from '@/components/themed-text';
-import { ClinicIcon } from '@/components/ui/clinic-icon';
+import { BrandBand } from '@/components/ui/brand-band';
+import { ClinicalAlert } from '@/components/ui/clinical-alert';
+import { FilterStrip } from '@/components/ui/filter-strip';
+import { IndexRow } from '@/components/ui/index-row';
+import { PersonRow } from '@/components/ui/person-row';
+import { ScreenHeader } from '@/components/ui/screen-header';
 import { SearchField } from '@/components/ui/search-field';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { SurfaceCard } from '@/components/ui/surface-card';
-import { Radius, Spacing } from '@/constants/theme';
+import { TextAction } from '@/components/ui/text-action';
+import { Timeline } from '@/components/ui/timeline';
+import { Radius, Shadow, Space } from '@/constants/theme';
 import type {
   ClinicalRecordViewModel,
   DashboardViewModel,
   PatientListViewModel,
   PatientProfileViewModel,
-  PatientSummary,
 } from '@/features/clinical/models';
+import { getDeviceLayout } from '@/lib/layout';
 import { useTheme } from '@/hooks/use-theme';
 
-function Back({ onBack }: { onBack?: () => void }) {
-  if (!onBack) {
-    return null;
-  }
-
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={onBack}>
-      <ThemedText type="smallBold" themeColor="jade">
-        Voltar
-      </ThemedText>
-    </Pressable>
-  );
-}
-
-function PersonRow({ person, onPress }: { person: PatientSummary; onPress?: () => void }) {
-  const theme = useTheme();
-  const body = (
-    <View style={[styles.row, { borderBottomColor: theme.border }]}>
-      <ClinicIcon name="person" />
-      <View style={styles.flex}>
-        <ThemedText type="smallBold">{person.name}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          {person.focus} · {person.nextVisit}
-        </ThemedText>
-      </View>
-      <StatusBadge label={person.status} tone={person.statusTone} />
-    </View>
-  );
-
-  if (!onPress) {
-    return body;
-  }
-
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={person.name} onPress={onPress}>
-      {body}
-    </Pressable>
-  );
-}
-
 export function DashboardView(model: DashboardViewModel) {
+  const { width, height } = useWindowDimensions();
+  const tablet = getDeviceLayout(width, height) === 'tablet';
   const theme = useTheme();
 
   return (
     <AsyncFrameView frame={model}>
-      <View style={[styles.band, { backgroundColor: theme.accent }]}>
-        <ClinicIcon name="calendar" />
-        <ThemedText type="brand" style={{ color: theme.onAccent }} accessibilityRole="header">
-          {model.greeting}
-        </ThemedText>
-        <ThemedText type="small" style={{ color: theme.onAccent }}>
-          {model.summary}
-        </ThemedText>
-      </View>
-      <View style={styles.split}>
+      <BrandBand greeting={model.greeting} summary={model.summary} />
+      <View style={[styles.split, tablet ? styles.splitRow : null]}>
         {model.nextPatient ? (
           <SurfaceCard style={styles.flex}>
             <ThemedText type="eyebrow" themeColor="jade">
@@ -81,17 +42,12 @@ export function DashboardView(model: DashboardViewModel) {
               {model.nextPatient.nextVisit} · {model.nextPatient.note}
             </ThemedText>
             {model.onOpenPatient ? (
-              <Pressable accessibilityRole="button" onPress={() => model.onOpenPatient?.(model.nextPatient!.id)}>
-                <ThemedText type="smallBold" themeColor="jade">
-                  Abrir ficha
-                </ThemedText>
-              </Pressable>
+              <TextAction label="Abrir ficha" onPress={() => model.onOpenPatient?.(model.nextPatient!.id)} />
             ) : null}
           </SurfaceCard>
         ) : null}
         {model.pendingDocument ? (
           <SurfaceCard style={styles.flex}>
-            <ClinicIcon name="document" />
             <ThemedText type="eyebrow" themeColor="info">
               Documento
             </ThemedText>
@@ -99,22 +55,26 @@ export function DashboardView(model: DashboardViewModel) {
             <ThemedText type="small" themeColor="textSecondary">
               {model.pendingDocument.detail}
             </ThemedText>
-            {model.onOpenDocument ? (
-              <Pressable accessibilityRole="button" onPress={model.onOpenDocument}>
-                <ThemedText type="smallBold" themeColor="jade">
-                  Abrir termos
-                </ThemedText>
-              </Pressable>
-            ) : null}
+            {model.onOpenDocument ? <TextAction label="Abrir termos" onPress={model.onOpenDocument} /> : null}
           </SurfaceCard>
         ) : null}
       </View>
-      <ThemedText type="eyebrow" themeColor="textSecondary">
-        Agenda
-      </ThemedText>
-      {model.agenda.map((person) => (
-        <PersonRow key={person.id} person={person} onPress={model.onOpenPatient ? () => model.onOpenPatient?.(person.id) : undefined} />
-      ))}
+      <ThemedText type="subtitle">Agenda</ThemedText>
+      <View
+        style={[
+          styles.group,
+          Shadow.card,
+          { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+        ]}>
+        {model.agenda.map((person, index) => (
+          <PersonRow
+            key={person.id}
+            person={person}
+            last={index === model.agenda.length - 1}
+            onPress={model.onOpenPatient ? () => model.onOpenPatient?.(person.id) : undefined}
+          />
+        ))}
+      </View>
     </AsyncFrameView>
   );
 }
@@ -124,16 +84,12 @@ export function PatientListView(model: PatientListViewModel) {
 
   return (
     <View style={styles.stack}>
-      <Back onBack={model.onBack} />
-      <ThemedText type="eyebrow" themeColor="jade">
-        Pacientes
-      </ThemedText>
-      <ThemedText type="brand" accessibilityRole="header">
-        {model.title}
-      </ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
-        {model.detail}
-      </ThemedText>
+      <ScreenHeader
+        kicker="Pacientes"
+        title={model.title}
+        detail={model.detail}
+        onBack={model.onBack}
+      />
       <AsyncFrameView frame={model}>
         <SearchField
           label={model.searchLabel}
@@ -141,40 +97,26 @@ export function PatientListView(model: PatientListViewModel) {
           onChangeText={model.onQueryChange}
           placeholder={model.searchHint}
         />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
-          {model.filters.map((item) => {
-            const selected = item === model.filter;
-            return (
-              <Pressable
-                key={item}
-                accessibilityRole="button"
-                accessibilityState={{ selected }}
-                onPress={() => model.onFilterChange(item)}
-                style={[
-                  styles.filter,
-                  {
-                    backgroundColor: selected ? theme.accent : theme.backgroundElement,
-                    borderColor: theme.border,
-                  },
-                ]}>
-                <ThemedText type="smallBold" style={{ color: selected ? theme.onAccent : theme.text }}>
-                  {item}
-                </ThemedText>
-              </Pressable>
-            );
-          })}
-        </ScrollView>
-        <Pressable accessibilityRole="button" onPress={model.onCreatePatient}>
-          <ThemedText type="smallBold" themeColor="jade">
-            Abrir cadastro vazio
-          </ThemedText>
-        </Pressable>
+        <FilterStrip items={model.filters} selected={model.filter} onSelect={model.onFilterChange} />
+        <TextAction label="Abrir cadastro vazio" onPress={model.onCreatePatient} />
         {model.patients.length === 0 ? (
           <ThemedText>Nenhuma pessoa corresponde a essa busca.</ThemedText>
         ) : (
-          model.patients.map((person) => (
-            <PersonRow key={person.id} person={person} onPress={() => model.onPatientPress(person.id)} />
-          ))
+          <View
+            style={[
+              styles.group,
+              Shadow.card,
+              { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+            ]}>
+            {model.patients.map((person, index) => (
+              <PersonRow
+                key={person.id}
+                person={person}
+                last={index === model.patients.length - 1}
+                onPress={() => model.onPatientPress(person.id)}
+              />
+            ))}
+          </View>
         )}
       </AsyncFrameView>
     </View>
@@ -182,23 +124,14 @@ export function PatientListView(model: PatientListViewModel) {
 }
 
 export function PatientProfileView(model: PatientProfileViewModel) {
-  const theme = useTheme();
-
   return (
     <View style={styles.stack}>
-      <Back onBack={model.onBack} />
+      <ScreenHeader kicker="Perfil" title={model.patient?.name ?? 'Ficha'} onBack={model.onBack} />
       <AsyncFrameView frame={model}>
         {model.patient ? (
           <SurfaceCard>
-            <View style={styles.row}>
-              <ClinicIcon name="person" />
-              <View style={styles.flex}>
-                <ThemedText type="eyebrow" themeColor="jade">
-                  Perfil
-                </ThemedText>
-                <ThemedText type="brand" accessibilityRole="header">
-                  {model.patient.name}
-                </ThemedText>
+            <View style={styles.identity}>
+              <View style={styles.copy}>
                 <StatusBadge label={model.patient.status} tone={model.patient.statusTone} />
                 <ThemedText type="small" themeColor="textSecondary">
                   {model.patient.nextVisit} · {model.patient.focus}
@@ -209,85 +142,55 @@ export function PatientProfileView(model: PatientProfileViewModel) {
           </SurfaceCard>
         ) : null}
         {model.alerts.map((alert) => (
-          <SurfaceCard key={alert.label} tone="warning">
-            <ClinicIcon name="alert" />
-            <ThemedText type="smallBold" themeColor="warning">
-              {alert.label}
-            </ThemedText>
-            <ThemedText type="small">{alert.detail}</ThemedText>
-          </SurfaceCard>
+          <ClinicalAlert key={alert.label} label={alert.label} detail={alert.detail} />
         ))}
-        <View style={styles.filters}>
-          {model.sections.map((section) => (
-            <Pressable
-              key={section.id}
-              accessibilityRole="button"
-              onPress={() => model.onOpenSection?.(section.id)}
-              style={[styles.filter, { borderColor: theme.border, backgroundColor: theme.backgroundElement }]}>
-              <ThemedText type="smallBold">{section.label}</ThemedText>
-            </Pressable>
-          ))}
-        </View>
+        {model.sections.map((section) => (
+          <IndexRow
+            key={section.id}
+            label={section.label}
+            onPress={model.onOpenSection ? () => model.onOpenSection?.(section.id) : undefined}
+          />
+        ))}
         <ThemedText type="eyebrow" themeColor="textSecondary">
           Linha do tempo
         </ThemedText>
-        {model.timeline.map((entry) => (
-          <View key={entry.id} style={[styles.event, { borderLeftColor: theme.jade }]}>
-            <ThemedText type="eyebrow" themeColor="textSecondary">
-              {entry.when}
-            </ThemedText>
-            <ThemedText>{entry.text}</ThemedText>
-          </View>
-        ))}
+        <Timeline entries={model.timeline} />
       </AsyncFrameView>
     </View>
   );
 }
 
 export function ClinicalRecordView(model: ClinicalRecordViewModel) {
+  const { width, height } = useWindowDimensions();
+  const tablet = getDeviceLayout(width, height) === 'tablet';
   const theme = useTheme();
 
   return (
     <View style={styles.stack}>
-      <Back onBack={model.onBack} />
-      <ThemedText type="eyebrow" themeColor="jade">
-        {model.patientName}
-      </ThemedText>
-      <ThemedText type="brand" accessibilityRole="header">
-        Prontuário
-      </ThemedText>
+      <ScreenHeader kicker={model.patientName} title="Prontuário" onBack={model.onBack} />
       <AsyncFrameView frame={model}>
-        <View style={styles.split}>
-          <SurfaceCard style={styles.flex} tone={model.alertLabel ? 'warning' : 'neutral'}>
-            {model.alertLabel ? <ClinicIcon name="alert" /> : <ClinicIcon name="record" />}
+        <View style={[styles.split, tablet ? styles.splitRow : null]}>
+          <View style={[styles.flex, styles.stack]}>
             {model.alertLabel ? (
-              <>
-                <ThemedText type="eyebrow" themeColor="warning">
-                  {model.alertLabel}
-                </ThemedText>
-                <ThemedText type="small">{model.alertDetail}</ThemedText>
-              </>
+              <ClinicalAlert label={model.alertLabel} detail={model.alertDetail ?? ''} />
             ) : null}
-            <ThemedText type="eyebrow" themeColor="jade">
-              Queixa
-            </ThemedText>
-            <ThemedText>{model.complaint}</ThemedText>
-          </SurfaceCard>
+            <SurfaceCard>
+              <View style={[styles.complaint, { borderLeftColor: theme.jade }]}>
+                <ThemedText type="eyebrow" themeColor="jade">
+                  Queixa
+                </ThemedText>
+                <ThemedText>{model.complaint}</ThemedText>
+              </View>
+            </SurfaceCard>
+          </View>
           <View style={styles.flex}>
             {model.sections.map((section) => (
-              <Pressable
+              <IndexRow
                 key={section.id}
-                accessibilityRole="button"
-                onPress={() => model.onOpenSection?.(section.id)}
-                style={[styles.indexRow, { borderBottomColor: theme.border }]}>
-                <View style={styles.flex}>
-                  <ThemedText type="smallBold">{section.label}</ThemedText>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {section.detail}
-                  </ThemedText>
-                </View>
-                <ThemedText themeColor="jade">Abrir</ThemedText>
-              </Pressable>
+                label={section.label}
+                detail={section.detail}
+                onPress={model.onOpenSection ? () => model.onOpenSection?.(section.id) : undefined}
+              />
             ))}
           </View>
         </View>
@@ -297,33 +200,20 @@ export function ClinicalRecordView(model: ClinicalRecordViewModel) {
 }
 
 const styles = StyleSheet.create({
-  stack: { gap: Spacing.three },
-  split: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.three },
-  flex: { flexGrow: 1, flexBasis: 260, gap: Spacing.two },
-  band: { alignSelf: 'stretch', gap: Spacing.two, borderRadius: Radius.card, padding: Spacing.four },
-  row: {
-    minHeight: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-    borderBottomWidth: 1,
-    paddingVertical: Spacing.two,
+  stack: { gap: Space[4] },
+  split: { gap: Space[4] },
+  splitRow: { flexDirection: 'row', alignItems: 'flex-start' },
+  flex: { flex: 1, minWidth: 0, gap: Space[3] },
+  identity: { width: '100%', gap: Space[2] },
+  copy: { gap: Space[2] },
+  complaint: {
+    borderLeftWidth: 3,
+    paddingLeft: Space[3],
+    gap: Space[1],
   },
-  filters: { flexDirection: 'row', gap: Spacing.two },
-  filter: {
-    minHeight: 40,
+  group: {
     borderWidth: 1,
-    borderRadius: Radius.control,
-    paddingHorizontal: Spacing.three,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  event: { borderLeftWidth: 3, paddingLeft: Spacing.three, gap: Spacing.one },
-  indexRow: {
-    minHeight: 56,
-    borderBottomWidth: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
+    borderRadius: Radius.card,
+    overflow: 'hidden',
   },
 });

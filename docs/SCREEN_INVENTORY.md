@@ -1,50 +1,68 @@
-# Inventário das telas de demonstração
+# Inventário das telas
 
-## Bloco 02.8.8
+A experiência principal é o aplicativo autenticado. `/demonstracao` redireciona para `/`. `/atelier` é prévia interna e, sem sessão, volta para Entrar.
 
-As fixtures saíram das telas. Só `src/features/demonstracao/presenters.ts` as importa. As vistas em `src/components/clinical` recebem modelos de `src/features/clinical/models.ts`.
+Os dados clínicos continuam fictícios. A sessão, o vínculo com a clínica e a saída são reais.
 
-Reutilizáveis na Fase 3, quando houver dados reais: painel, lista, perfil, prontuário, odontograma, mapa facial, galeria, termos, documento e assinatura na tela. As outras rotas continuam como composição da demonstração e ainda não têm o mesmo contrato.
+## Acesso
 
-Nenhuma tela está visualmente encerrada.
+| Tela | Rota | Função |
+| --- | --- | --- |
+| Entrar | `/entrar` | Login real |
+| Recuperar senha | `/recuperar-senha` | Pedido local; o envio de e-mail permanece desligado |
+| Acesso bloqueado | `/acesso-bloqueado` | Conta sem perfil, inativa, sem clínica ou sem permissão |
+| Sem conexão | `/indisponivel` | Dado clínico fechado até a validação no servidor |
 
-As 30 rotas continuam em `src/features/demonstracao/catalog.ts`. A navegação principal está em `PRIMARY_NAV`.
+## Aplicativo autenticado
 
 | Tela | Rota | Entrada |
 | --- | --- | --- |
-| Painel | `/demonstracao` | Barra principal |
-| Pacientes | `/demonstracao/pacientes` | Barra principal |
-| Cadastro | `/demonstracao/paciente-novo` | Lista |
-| Perfil | `/demonstracao/paciente` | Lista ou painel |
-| Configurações | `/demonstracao/configuracoes` | Sistema |
-| Perfil profissional | `/demonstracao/perfil` | Sistema |
-| Prontuário | `/demonstracao/prontuario` | Registro |
-| Anamnese | `/demonstracao/anamnese` | Prontuário |
-| Histórico | `/demonstracao/historico` | Prontuário |
-| Evolução | `/demonstracao/evolucao` | Prontuário |
-| Procedimentos | `/demonstracao/procedimentos` | Prontuário |
-| Materiais | `/demonstracao/materiais` | Prontuário |
-| Odontograma | `/demonstracao/odontograma` | Registro |
-| Mapa facial | `/demonstracao/mapa-facial` | Registro |
-| Galeria | `/demonstracao/galeria` | Documentação |
-| Antes e depois | `/demonstracao/antes-depois` | Galeria |
-| Termos | `/demonstracao/termos` | Documentação |
-| Editor | `/demonstracao/termo-editor` | Termos |
-| Consentimento | `/demonstracao/consentimento` | Termos |
-| Assinatura | `/demonstracao/assinatura` | Termos |
-| Assinatura remota | `/demonstracao/assinatura-remota` | Termos |
-| PDF | `/demonstracao/pdf` | Termos |
-| Auditoria | `/demonstracao/auditoria` | Termos |
-| Login visual | `/demonstracao/acesso` | Mais |
-| Carregamento | `/demonstracao/carregamento` | Mais |
-| Vazio | `/demonstracao/vazio` | Mais |
-| Erro | `/demonstracao/erro` | Mais |
-| Confirmação | `/demonstracao/confirmacao` | Mais |
-| Busca | `/demonstracao/busca` | Mais |
-| Formulário | `/demonstracao/formulario` | Mais |
+| Início | `/` | Barra principal |
+| Pacientes | `/pacientes` | Barra principal |
+| Cadastro | `/pacientes/novo` | Lista |
+| Perfil do paciente | `/pacientes/ficha` | Lista, agenda ou próxima atenção |
+| Prontuário | `/registro` | Barra principal |
+| Anamnese | `/registro/anamnese` | Prontuário ou perfil |
+| Histórico | `/registro/historico` | Prontuário |
+| Evolução | `/registro/evolucao` | Prontuário |
+| Procedimentos | `/registro/procedimentos` | Prontuário |
+| Materiais | `/registro/materiais` | Prontuário |
+| Odontograma | `/registro/odontograma` | Prontuário ou perfil |
+| Mapa facial | `/registro/mapa-facial` | Prontuário ou perfil |
+| Termos | `/documentos` | Barra principal |
+| Galeria | `/documentos/galeria` | Documentos ou perfil |
+| Antes e depois | `/documentos/antes-depois` | Galeria ou documentos |
+| Editor | `/documentos/editor` | Termos |
+| Consentimento | `/documentos/consentimento` | Termos |
+| Assinatura na tela | `/documentos/assinatura` | Consentimento |
+| Assinatura remota | `/documentos/assinatura-remota` | Documentos |
+| Página documental | `/documentos/pdf` | Documentos |
+| Auditoria | `/documentos/auditoria` | Documentos |
+| Configurações | `/configuracoes` | Barra principal |
+| Perfil profissional | `/configuracoes/perfil` | Configurações |
+| Mapa dos módulos | `/mapa` | Início ou configurações |
 
-O mapa `/demonstracao/mapa` não é uma das 30 telas. Ele só organiza o que não cabe na barra.
+## Estados
 
-## Auditoria de 17/12/2026
+| Tela | Rota |
+| --- | --- |
+| Login visual | `/estados/acesso` |
+| Carregamento | `/estados/carregamento` |
+| Vazio | `/estados/vazio` |
+| Erro | `/estados/erro` |
+| Confirmação | `/estados/confirmacao` |
+| Busca | `/estados/busca` |
+| Formulário | `/estados/formulario` |
 
-As 30 entradas existem em `DEMO_DESTINATIONS` e têm função em `render-screen.tsx`. A rota real é uma só, `src/app/demonstracao/[tela].tsx`, mais o índice. Não existem 30 arquivos de tela. A sessão autenticada não possui essas rotas. Fotografadas nesta auditoria: painel, mapa facial, odontograma, documento e prontuário em 390×844. Fotografadas na sessão anterior e não repetidas agora: anamnese, termos, histórico e galeria. As outras 21 não têm fotografia e não entram como aprovadas.
+## Contagem
+
+- Telas de acesso: 4
+- Telas autenticadas de produto: 24
+- Estados: 7
+- Total previsto e implementado: 35
+- Prévia interna: `/atelier`
+- Redirecionamento: `/demonstracao` → `/`
+
+## Auditoria de 22/12/2026
+
+As 35 telas de produto foram revistas no navegador local, com captura visual. Acesso bloqueado foi aberto por interceptação local da leitura de perfil, sem alterar contas de produção. Sem conexão foi aberto ao bloquear só o host do Supabase. Sem o estado próprio, as duas rotas continuam voltando para Entrar. O traço da assinatura foi desenhado, confirmado, limpo e descartado só nesta tela.

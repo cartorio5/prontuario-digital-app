@@ -1,61 +1,74 @@
 # Arquitetura
 
-## Decisão deste bloco
+## Decisão atual
 
-O aplicativo é **React Native com Expo SDK 58, TypeScript e Expo Router**. O cliente Supabase fica em `src/lib/supabase`, limitado à URL e à chave publicável do projeto exclusivo. Tabelas, Storage privado e Edge Functions continuam fora desta etapa. A organização é por domínio, com serviços desacoplados da interface.
+O aplicativo é **React Native com Expo SDK 58, TypeScript e Expo Router**. As rotas ficam em `src/app/`. Componentes, hooks e regras ficam fora dessa pasta.
 
-O SDK 58 é o estável compatível com o Expo Go disponível em 14 de dezembro de 2026. O SDK 59 já existe como pré-lançamento, mas o Expo Go dessa versão só chega às lojas em 6 de janeiro de 2027. Por isso ele não foi instalado.
+O cliente Supabase fica em `src/lib/supabase`, limitado à URL e à chave publicável do projeto exclusivo `bxqgbsunyphlfbcmmrki`. O cliente recusa `sb_secret_` e `service_role`. Tabelas clínicas, Storage privado e Edge Functions continuam fora da Fase 2.
+
+A autenticação, a sessão e o vínculo com a clínica são reais. Pacientes, prontuário, fotos, termos e assinaturas da Fase 2 são composição visual com dados fictícios.
 
 ## Por que esta forma
 
-- Expo Router coloca as rotas em arquivos e evita uma configuração de navegação paralela.
-- TypeScript estrito e validação das leituras locais começam antes de existir formulário clínico.
-- A tela usa componentes reutilizáveis e um layout que muda em 768 pontos de largura.
-- SQLite local fica apenas planejado. Sem criptografia e gestão de chaves, rascunho clínico não será gravado no aparelho.
-- O cliente não fala com o banco usando privilégio de servidor.
+- Expo Router coloca as rotas em arquivos e evita uma configuração paralela.
+- `Stack.Protected` separa entrada, bloqueio, indisponibilidade e área autenticada.
+- TypeScript estrito cobre sessão, configuração pública e layout.
+- O layout muda pelo lado menor: abaixo de 768 dp é celular; a partir de 768 dp é tablet.
+- SQLite clínico não está instalado. Sem cifra e gestão de chaves, rascunho clínico não é gravado no aparelho.
+- A prova Autentique permanece em `scripts/autentique-poc/`. O aplicativo não importa essa pasta.
 
 ## Fluxo atual
 
 ```text
-src/app/index.tsx
-  -> useFoundationStatus
-    -> loadFoundationStatus
-      -> versão e plataforma locais
-      -> buildFoundationSnapshot
-  -> FoundationHome
+src/app/_layout.tsx
+  -> AuthProvider
+    -> confirma sessão e vínculo com a clínica
+    -> Stack.Protected
+      -> /entrar, /recuperar-senha
+      -> /acesso-bloqueado
+      -> /indisponivel
+      -> (app) com cinco abas
 ```
 
-A tela inicial continua local. O cliente Supabase existe, mas nenhuma rota clínica o chama. Não há arquivo clínico nem fila de sincronização.
+A sessão nativa usa SecureStore com `WHEN_UNLOCKED_THIS_DEVICE_ONLY`. Na web de desenvolvimento a sessão usa o armazenamento local do navegador.
 
 ## Árvore
 
 ```text
 src/app/                  rotas do Expo Router
-src/components/home/      tela da fundação
-src/components/ui/        estados genéricos de carregamento, erro e aviso
-src/components/           texto e superfície com tema
-src/features/foundation/  regras da fundação, sem interface
-src/hooks/                estado da tela
-src/lib/                  layout adaptativo e cliente Supabase
-src/types/                tipos compartilhados
-src/services/             reservado; sem serviço clínico
-assets/                   ícones ainda placeholder do template
+src/components/v2/        Início, perfil, login e lockup Clinical Minimal
+src/components/clinical/  vistas que recebem modelos tipados
+src/components/demonstracao/  composição visual ainda usada pelas rotas autenticadas
+src/components/ui/        peças do Design System
+src/components/shell/     barra inferior e trilho do tablet
+src/features/auth/        sessão, papéis e recuperação desligada
+src/features/clinical/    caminhos e modelos
+src/features/demonstracao/  fixtures e apresentadores
+src/lib/                  layout e cliente Supabase
 tests/                    testes unitários
-docs/                     produto, arquitetura, requisitos e decisões
-supabase/migrations/      primeira migration local, ensaiada só em Postgres descartável
+docs/                     produto, arquitetura, requisitos e auditoria
+scripts/autentique-poc/   prova isolada da Fase 1.5
+supabase/migrations/      identidade e vínculo com clínica, sem dado clínico
 ```
 
-## O que é plano, não código
+## O que já existe
 
-- Tela de autenticação. A sessão já pode ser persistida no cofre; o login ainda não existe.
-- Postgres com RLS por clínica e por papel.
-- Storage privado para foto e PDF.
-- Edge Functions para validação, hash, OTP e operações que não podem confiar no cliente.
-- Sincronização offline.
-- Auditoria append-only e correção por adendo.
+- Login, sessão, papéis e proteção de rotas.
+- Frontend autenticado completo da Fase 2, com dados fictícios.
+- Cliente Supabase público, sem persistência clínica.
+
+## O que continua plano
+
+- Cadastro real de paciente e responsável, com RLS.
+- Anamnese, evolução, procedimento, lote, odontograma e mapa ligados ao banco.
+- Foto em Storage privado.
+- Termo, OTP, assinatura e Autentique no produto, depois da Fase 4.5.
+- PDF, SHA-256, QR e auditoria real.
+- Rascunho offline cifrado.
 
 ## Limites conscientes
 
-- `@expo/ui` veio no template oficial e permanece instalado para formulários nativos futuros. A tela atual usa React Native, porque é texto, lista e botão, com o mesmo comportamento na web, no Android e no iOS.
-- Shadcn UI e Radix não se aplicam a este aplicativo React Native.
 - Não foram geradas as pastas `ios/` e `android/`. O Expo as produz por prebuild quando houver build nativo.
+- O bundle Android e o bundle iOS podem ser gerados localmente. Isso não substitui teste em aparelho.
+- Shadcn UI e Radix não se aplicam a este aplicativo React Native.
+- pnpm é o único gerenciador. O Metro sobe na porta 3000.

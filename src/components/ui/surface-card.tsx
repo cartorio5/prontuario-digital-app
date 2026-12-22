@@ -1,6 +1,6 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 
-import { Radius, Spacing } from '@/constants/theme';
+import { Radius, Shadow, Space } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type SurfaceTone = 'neutral' | 'success' | 'warning' | 'danger';
@@ -14,12 +14,12 @@ export function SurfaceCard({ tone = 'neutral', style, children, ...rest }: Surf
   const palette = {
     neutral: { backgroundColor: theme.backgroundElement, borderColor: theme.border },
     success: { backgroundColor: theme.successSurface, borderColor: theme.success },
-    warning: { backgroundColor: theme.warningSurface, borderColor: theme.warning },
+    warning: { backgroundColor: theme.warningSurface, borderColor: theme.warningSurface },
     danger: { backgroundColor: theme.backgroundElement, borderColor: theme.danger },
   }[tone];
 
   return (
-    <View {...rest} style={[styles.card, palette, style]}>
+    <View {...rest} style={[styles.card, Shadow.card, palette, style]}>
       {children}
     </View>
   );
@@ -27,10 +27,10 @@ export function SurfaceCard({ tone = 'neutral', style, children, ...rest }: Surf
 
 const styles = StyleSheet.create({
   card: {
-    gap: Spacing.two,
+    alignSelf: 'stretch',
+    gap: Space[2],
     borderWidth: 1,
     borderRadius: Radius.card,
-    padding: Spacing.four,
-    alignItems: 'flex-start',
+    padding: Space[4],
   },
 });

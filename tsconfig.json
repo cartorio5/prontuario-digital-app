@@ -2,6 +2,7 @@
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "strict": true,
+    "allowImportingTsExtensions": true,
     "types": ["jest"],
     "paths": {
       "@/*": [
@@ -17,5 +18,10 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
+  ],
+  "exclude": [
+    "scripts/autentique-poc/run.ts",
+    "scripts/autentique-poc/env.ts",
+    "scripts/autentique-poc/cliente.ts"
   ]
 }

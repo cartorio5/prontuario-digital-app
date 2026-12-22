@@ -28,6 +28,14 @@ const PATHS: Record<string, string> = {
   'assinatura-remota': '/documentos/assinatura-remota',
   pdf: '/documentos/pdf',
   auditoria: '/documentos/auditoria',
+  mapa: '/mapa',
+  acesso: '/estados/acesso',
+  carregamento: '/estados/carregamento',
+  vazio: '/estados/vazio',
+  erro: '/estados/erro',
+  confirmacao: '/estados/confirmacao',
+  busca: '/estados/busca',
+  formulario: '/estados/formulario',
 };
 
 export function clinicalHref(id: string): Href {
