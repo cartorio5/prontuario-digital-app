@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1 | Fundação e segurança | **Concluída** |
 | **1.5** | Validação da API Autentique (PoC) | **Concluída** — ver `docs/FASE_1_5_VALIDACAO_AUTENTIQUE.md` |
-| 2 | Frontend definitivo | **Consolidada** — ver `docs/FASE_2_AUDITORIA_FINAL.md`; falta o aceite do proprietário e a medição em aparelho |
+| 2 | Frontend definitivo | **Web concluída e publicada** — ver `docs/FASE_2_AUDITORIA_FINAL.md`. Validação nativa Android e iOS permanece obrigatória antes da distribuição comercial |
 | 3 | Prontuário eletrônico | Não iniciada |
 | 4 | Fotografias e consentimentos | Não iniciada |
 | **4.5** | Consolidação da API Autentique no produto | Não iniciada — OAuth por clínica, tokens no servidor; a PoC 1.5 não substitui esta etapa |

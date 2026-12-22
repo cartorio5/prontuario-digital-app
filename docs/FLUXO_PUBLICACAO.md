@@ -4,11 +4,13 @@ Estratégia oficial a partir de 17/12/2026. O acompanhamento do frontend é o en
 
 ## Estado atual
 
-- Repositório local na branch `main`, com remote `origin` em `https://github.com/cartorio5/prontuario-digital-app.git`.
-- Último commit da `main`: `c6b171c`. A Fase 2 ainda está só na cópia de trabalho.
-- Projeto Vercel `prontuario-digital-app` (`prj_cuztrwthLJzAtBkaaihr3lGURDuT`), conta `andregestor`, time `andregestors-projects`.
-- A produção citada no fluxo de 17/12/2026 é `dpl_dSNLyx9Xb3ZuphDnsKnD2pJncZsH`, em https://prontuario-digital-app.vercel.app, com Vercel Authentication.
-- A Fase 2 web está pronta para publicação. Commit, push e novo deployment continuam bloqueados até autorização explícita.
+- Repositório na branch `main`, com remote `origin` em `https://github.com/cartorio5/prontuario-digital-app.git`.
+- Commit da entrega web da Fase 2: `2c7b88436b55ddc1ea4177be79f424f4a60acf98`.
+- Projeto Vercel `prontuario-digital-app`, time `acimi`, ligado ao repositório GitHub `cartorio5/prontuario-digital-app`. A branch de produção é `main`.
+- Produção atual: deployment `dpl_5MUQryQkfV1Upr4FeowejuZJSvk7`, Ready, em https://prontuario-digital-app.vercel.app, clonado do commit `2c7b884`.
+- Rollback imediato: commit `c6b171c73f4af7126d85d0ac28871328307ce86c` e deployment `dpl_27N87mo41CrL88JTZeQimmeLyjXc`.
+- A Fase 2 web está concluída e publicada. A Fase 3 não foi iniciada.
+- A validação nativa Android e iOS permanece obrigatória antes da distribuição comercial.
 
 ## Fluxo pretendido
 
@@ -30,4 +32,4 @@ A Fase 2 ainda não tem pacientes reais. Mesmo assim, o endereço fixo só muda 
 
 ## Autorização necessária
 
-O remote já existe. Commit, push e publicação continuam dependendo de autorização explícita do proprietário. Sem isso a produção não muda. Não foi criado um segundo projeto Vercel e a proteção de acesso não foi removida.
+Commit, push e publicação dependem de autorização explícita do proprietário. A publicação de 22/12/2026 ocorreu depois dessa autorização. As configurações de ambiente, autenticação e proteção do deployment existentes foram preservadas. Não foi criado um segundo projeto Vercel.

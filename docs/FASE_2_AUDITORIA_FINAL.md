@@ -1,18 +1,18 @@
 # Auditoria final da Fase 2
 
-Data: 22/12/2026. Auditor: Grok 4.7. Esta é a rodada de encerramento da Fase 2 web. Não houve commit, push, publicação na Vercel, migration, alteração de RLS, de usuários ou de clínicas. A Fase 3 não foi iniciada.
+Data: 22/12/2026. Auditor: Grok 4.7. Esta é a rodada de encerramento da Fase 2 web. Depois do aceite do proprietário, houve commit, push e publicação na Vercel. Não houve migration, alteração de RLS, de usuários ou de clínicas. A Fase 3 não foi iniciada.
 
 A auditoria de 17/12/2026 permanece como registro histórico. A inspeção das 35 telas da rodada anterior não foi reaberta. Esta rodada fechou só as pendências ainda abertas.
 
 ## 1. Resumo executivo
 
-A experiência **web** da Fase 2 está encerrada para aceite e publicação. O autofill real do Chrome foi confirmado nos modos claro e escuro. Acesso bloqueado, Sem conexão e a assinatura demonstrativa foram vistos de novo nesta rodada. Lint, TypeScript, 99 testes, export web, Expo Doctor 20/20 e `expo install --check` passaram. O bundle público não contém as variáveis privadas do Supabase nem da Autentique.
+A experiência **web** da Fase 2 está encerrada, aceita e publicada. O autofill real do Chrome foi confirmado nos modos claro e escuro. Acesso bloqueado, Sem conexão e a assinatura demonstrativa foram vistos de novo nesta rodada. Lint, TypeScript, 99 testes, export web, Expo Doctor 20/20 e `expo install --check` passaram. O bundle público não contém as variáveis privadas do Supabase nem da Autentique.
 
 A experiência **nativa** continua **não aprovada**. Esta máquina não tem Android SDK, `adb`, emulador nem Xcode. Essa limitação permanece documentada e **não bloqueia** a entrega web.
 
-Decisão web: **APTA para o aceite do proprietário e para a publicação**.  
+Decisão web: **concluída e publicada**.  
 Decisão nativa: **não aprovada**.  
-Publicação: **preparada, e bloqueada até autorização explícita** de commit, push e deploy.
+Publicação: **realizada** no endereço https://prontuario-digital-app.vercel.app, deployment `dpl_5MUQryQkfV1Upr4FeowejuZJSvk7`, commit `2c7b884`.
 
 O servidor local responde em `http://localhost:3000`.
 
@@ -20,7 +20,7 @@ O servidor local responde em `http://localhost:3000`.
 
 - Expo 58.1.4, Expo Router 58.1.1, React Native 0.88.2, React 19.3.0, pnpm.
 - Identidade: Clinical Minimal. Sem novo redesign nesta rodada.
-- Branch atual: `main`. Último commit publicado: `c6b171c`. Remote: `https://github.com/cartorio5/prontuario-digital-app.git`. A Fase 2 está só na cópia de trabalho.
+- Branch atual: `main`. Commit da entrega web: `2c7b88436b55ddc1ea4177be79f424f4a60acf98`. Remote: `https://github.com/cartorio5/prontuario-digital-app.git`. Produção: https://prontuario-digital-app.vercel.app.
 - Conta de ensaio usada na validação: Acesso Virgem, Clinica Ensaio, administrador. A senha não entra neste relatório.
 
 ## 3. Resultado das 35 telas
@@ -179,50 +179,52 @@ Impacto: a Fase 2 web pode ser publicada. A distribuição comercial em aparelho
 
 ## 11. Git
 
-A cópia de trabalho tem 63 arquivos modificados e os arquivos novos da Fase 2. Nada foi commitado.
+O lote da Fase 2 foi revisado, commitado e enviado para `origin/main`.
 
-Não entram no lote:
+Commit da entrega: `2c7b88436b55ddc1ea4177be79f424f4a60acf98`  
+Mensagem: `feat: complete phase 2 clinical minimal frontend`
+
+Não entraram no lote:
 
 - `.env`, `.env.local`
 - `dist/`, `dist-android/`, `dist-ios/`, `.tmp-visual/`
 - `.cursor/`
 - `scripts/autentique-poc/saida/`
 
-Entram no futuro commit, quando houver autorização: código, testes, documentos, `package.json`, `pnpm-lock.yaml`, `app.json`, `.env.example`, `.gitignore`, `scripts/fix-web-lang.mjs` e `scripts/autentique-poc/` sem a pasta `saida/`.
-
-Arquivos novos desta Fase 2 incluem `src/app/+html.tsx`, `src/components/v2/`, as rotas de estados e mapa, os testes novos e os documentos de especificação.
+Entraram código, testes, documentos, `package.json`, `pnpm-lock.yaml`, `app.json`, `.env.example`, `.gitignore`, `scripts/fix-web-lang.mjs` e `scripts/autentique-poc/` sem a pasta `saida/`.
 
 Não foram encontrados segredos versionáveis. `.env.example` só lista nomes de variáveis.
 
 ## 12. Publicação e rollback
 
-O aplicativo local está no ar e o export web passou. A publicação em si continua dependendo de autorização.
+A publicação autorizada foi concluída.
 
-Somente depois da autorização:
+1. Commit `2c7b884` na `main`.
+2. Push de `main` para `origin`.
+3. A Vercel executou typecheck, lint, 99 testes e `build:web`.
+4. Deployment `dpl_5MUQryQkfV1Upr4FeowejuZJSvk7`, status Ready, clonado de `2c7b884`.
+5. Produção conferida em `https://prontuario-digital-app.vercel.app`.
 
-1. Revisar o lote.
-2. Commit na `main`.
-3. Push de `main` para `origin`.
-4. A Vercel executa typecheck, lint, Jest e `build:web`.
-5. Conferir `https://prontuario-digital-app.vercel.app`.
+Validação em produção: o HTML saiu com `lang="pt-BR"` e a identidade Clinical Minimal. Login, recuperação demonstrativa, proteção de `/pacientes` sem sessão, Início, Pacientes, perfil de Pessoa Exemplo, prontuário, Documentos, Configurações, logout e os modos claro e escuro responderam. Os recursos estáticos conferidos retornaram HTTP 200. Não houve regressão relevante.
 
-Rollback: promover de novo o deployment anterior no painel da Vercel, ou reverter o commit e publicar outra vez. O rollback deve usar o deployment imediatamente anterior ao novo push.
+Rollback de referência, imediatamente anterior a esta publicação:
 
-Sem commit e sem push, a produção não muda.
+- Commit: `c6b171c73f4af7126d85d0ac28871328307ce86c`
+- Deployment: `dpl_27N87mo41CrL88JTZeQimmeLyjXc`
+
+Para voltar, promover de novo esse deployment no painel da Vercel, ou reverter o commit e publicar outra vez.
 
 ## 13. Pendências remanescentes
 
-- Aceite visual do proprietário.
-- Validação em aparelho Android e iOS, anterior à distribuição comercial.
+- Validação em aparelho Android e iOS, obrigatória antes da distribuição comercial.
 - O HTML inicial do Metro ainda abre com `lang="en"` até o JavaScript iniciar. O export de publicação já sai `pt-BR`.
 - A fonte Inter continua vindo do Google Fonts.
-- Commit, push e publicação aguardam autorização.
 
-Nenhuma dessas pendências impede o fechamento da entrega web.
+A entrega web está publicada. A pendência nativa não reabre a Fase 2 web e impede só a distribuição comercial em aparelho.
 
 ## 14. Parecer
 
-A Fase 2 web está **pronta para o aceite e para a publicação**, assim que o proprietário autorizar commit, push e deploy.
+A Fase 2 web está **oficialmente concluída e publicada**.
 
 A Fase 2 **não está encerrada por completo no nativo**, porque nenhum aparelho Android ou iOS pôde ser aberto nesta máquina.
 

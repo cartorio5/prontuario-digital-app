@@ -1,5 +1,9 @@
 # Diário de desenvolvimento
 
+## 2026-12-22 — Publicação e encerramento oficial da Fase 2 web
+
+Execução assistida por Grok 4.7. O proprietário autorizou commit, push e publicação. O commit `2c7b88436b55ddc1ea4177be79f424f4a60acf98` (`feat: complete phase 2 clinical minimal frontend`) foi enviado para `origin/main`. A Vercel publicou o deployment `dpl_5MUQryQkfV1Upr4FeowejuZJSvk7`, Ready, no endereço https://prontuario-digital-app.vercel.app, a partir do commit `2c7b884`. A produção passou a servir o frontend Clinical Minimal, com `lang="pt-BR"`. Em produção foram conferidos login, recuperação demonstrativa, proteção de rotas, Início, Pacientes, perfil, prontuário, Documentos, Configurações, logout e os modos claro e escuro. O rollback permanece disponível no commit `c6b171c73f4af7126d85d0ac28871328307ce86c` e no deployment `dpl_27N87mo41CrL88JTZeQimmeLyjXc`. A Fase 2 web fica oficialmente concluída e publicada. A validação nativa Android e iOS continua pendente e obrigatória antes da distribuição comercial. A Fase 3 não foi iniciada.
+
 ## 2026-12-22 — Encerramento da Fase 2 web
 
 Execução assistida por Grok 4.7. A auditoria final está em `docs/FASE_2_AUDITORIA_FINAL.md`. O autofill real do Chrome foi confirmado no claro e no escuro. Acesso bloqueado, Sem conexão e a assinatura demonstrativa foram vistos de novo. Lint, typecheck, 99 testes, export web, Expo Doctor 20/20 e `expo install --check` passaram. O bundle público não contém as variáveis privadas do Supabase nem da Autentique. A validação nativa permanece bloqueada e não impede a entrega web. Não houve commit, push nem publicação na Vercel. A Fase 3 não foi iniciada.
