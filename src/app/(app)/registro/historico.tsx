@@ -1,1 +1,1 @@
-export { DemoHistory as default } from '@/components/demonstracao/telas-prontuario';
+export { HistoryScreen as default } from '@/components/records/history-screen';

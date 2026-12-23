@@ -8,7 +8,7 @@ import { LoginButton } from '@/components/v2/login-button';
 import { PilotCanvas } from '@/components/v2/pilot-canvas';
 import { Touch } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-provider';
-import { openClinical } from '@/features/demonstracao/navigation';
+import { openClinical, openPatientRecord } from '@/features/demonstracao/navigation';
 import { createPatientGateway, type PatientRecord } from '@/features/patients/patient-gateway';
 
 export function PatientRecordScreen() {
@@ -60,7 +60,7 @@ export function PatientRecordScreen() {
         </AtelierText>
       </Pressable>
       <DemoNotice>
-        Ficha fictícia. Anamnese, evolução, foto e documento ainda não são gravados.
+        Ficha fictícia. Foto e documento ainda não são gravados. Anamnese e evolução ficam neste prontuário.
       </DemoNotice>
 
       {status === 'loading' ? <AtelierText>Carregando a ficha.</AtelierText> : null}
@@ -80,6 +80,17 @@ export function PatientRecordScreen() {
           <AtelierText tone="meta" color="textSecondary">
             Vínculo: {record.guardianLink}
           </AtelierText>
+          <LoginButton label="Abrir prontuário" onPress={() => openPatientRecord(record.id, 'prontuario')} />
+          <LoginButton
+            label="Anamnese"
+            emphasis="quiet"
+            onPress={() => openPatientRecord(record.id, 'anamnese')}
+          />
+          <LoginButton
+            label="Evolução"
+            emphasis="quiet"
+            onPress={() => openPatientRecord(record.id, 'evolucao')}
+          />
         </>
       ) : null}
     </PilotCanvas>

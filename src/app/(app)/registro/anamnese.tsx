@@ -1,1 +1,1 @@
-export { DemoAnamnesis as default } from '@/components/demonstracao/telas-prontuario';
+export { AnamnesisScreen as default } from '@/components/records/anamnesis-screen';

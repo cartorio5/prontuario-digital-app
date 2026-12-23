@@ -1,1 +1,1 @@
-export { DemoEvolution as default } from '@/components/demonstracao/telas-prontuario';
+export { EvolutionScreen as default } from '@/components/records/evolution-screen';

@@ -11,6 +11,22 @@ export function openPatient(id: string): void {
   router.push({ pathname: '/pacientes/ficha', params: { id } });
 }
 
+export function openPatientRecord(
+  patientId: string,
+  section: 'prontuario' | 'anamnese' | 'historico' | 'evolucao',
+): void {
+  const pathname =
+    section === 'prontuario'
+      ? '/registro'
+      : section === 'anamnese'
+        ? '/registro/anamnese'
+        : section === 'historico'
+          ? '/registro/historico'
+          : '/registro/evolucao';
+
+  router.push({ pathname, params: { paciente: patientId } });
+}
+
 export function openDemo(id: DemoScreenId): void {
   router.push(demoHref(id) as Href);
 }
