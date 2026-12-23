@@ -1,1 +1,1 @@
-export { DemoMaterials as default } from '@/components/demonstracao/telas-prontuario';
+export { MaterialsScreen as default } from '@/components/records/materials-screen';

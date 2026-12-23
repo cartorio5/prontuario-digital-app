@@ -73,7 +73,7 @@ export function RecordHomeScreen() {
         </Pressable>
       ) : null}
       <DemoNotice>
-        Prontuário fictício desta etapa. Escolha o paciente antes de abrir anamnese, evolução ou histórico.
+        Prontuário fictício desta etapa. Escolha o paciente antes de abrir anamnese, evolução, procedimentos ou histórico.
       </DemoNotice>
       <AtelierText tone="title" accessibilityRole="header">
         Registro
@@ -98,7 +98,13 @@ export function RecordHomeScreen() {
               <AtelierText>Nenhum paciente fictício nesta clínica.</AtelierText>
               <LoginButton label="Cadastrar paciente" onPress={() => openClinical('paciente-novo')} />
             </>
-          ) : (
+          ) : null}
+          <LoginButton
+            label="Produtos e lotes"
+            emphasis="quiet"
+            onPress={() => openClinical('materiais')}
+          />
+          {patients.length === 0 ? null : (
             patients.map((patient) => (
               <Pressable
                 key={patient.id}
@@ -128,6 +134,12 @@ export function RecordHomeScreen() {
           <AtelierText tone="section">{record.name}</AtelierText>
           <LoginButton label="Anamnese" onPress={() => openPatientRecord(record.id, 'anamnese')} />
           <LoginButton label="Evolução" onPress={() => openPatientRecord(record.id, 'evolucao')} />
+          <LoginButton label="Procedimentos" onPress={() => openPatientRecord(record.id, 'procedimentos')} />
+          <LoginButton
+            label="Produtos e lotes"
+            emphasis="quiet"
+            onPress={() => openPatientRecord(record.id, 'materiais')}
+          />
           <LoginButton
             label="Histórico"
             emphasis="quiet"

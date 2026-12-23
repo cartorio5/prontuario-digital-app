@@ -10,6 +10,7 @@ import { PilotCanvas } from '@/components/v2/pilot-canvas';
 import { Touch } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-provider';
 import { openPatientRecord } from '@/features/demonstracao/navigation';
+import { createInventoryGateway } from '@/features/inventory/inventory-gateway';
 import { createPatientGateway } from '@/features/patients/patient-gateway';
 import { createRecordGateway, formatRecordDate, type HistoryEntry } from '@/features/records/record-gateway';
 import { readRouteParam } from '@/features/records/validation';
@@ -38,10 +39,11 @@ export function HistoryScreen() {
       }
 
       const gateway = createRecordGateway();
-      const [anamnesis, evolutions, addenda] = await Promise.all([
+      const [anamnesis, evolutions, addenda, procedures] = await Promise.all([
         gateway.readAnamnesis(clinicId, patientId),
         gateway.listEvolutions(clinicId, patientId),
         gateway.listAddenda(clinicId, patientId),
+        createInventoryGateway().listProcedures(clinicId, patientId),
       ]);
 
       const next: { id: string; createdAt: string; text: string }[] = [];
@@ -64,6 +66,13 @@ export function HistoryScreen() {
           id: item.id,
           createdAt: item.createdAt,
           text: item.targetKind === 'anamnese' ? 'Adendo de anamnese registrado.' : 'Adendo de evolução registrado.',
+        });
+      }
+      for (const item of procedures) {
+        next.push({
+          id: item.id,
+          createdAt: item.createdAt,
+          text: 'Procedimento fictício registrado.',
         });
       }
 
@@ -124,7 +133,7 @@ export function HistoryScreen() {
       ) : null}
       {status === 'missing' ? <AtelierText>Escolha um paciente desta clínica.</AtelierText> : null}
       {status === 'ready' && entries.length === 0 ? (
-        <AtelierText>Ainda não há anamnese, evolução ou adendo neste prontuário.</AtelierText>
+        <AtelierText>Ainda não há anamnese, evolução, adendo ou procedimento neste prontuário.</AtelierText>
       ) : null}
       {status === 'ready' && entries.length > 0 ? <Timeline entries={entries} /> : null}
     </PilotCanvas>

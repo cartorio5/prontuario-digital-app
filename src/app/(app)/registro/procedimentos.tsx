@@ -1,1 +1,1 @@
-export { DemoProcedures as default } from '@/components/demonstracao/telas-prontuario';
+export { ProcedureScreen as default } from '@/components/records/procedure-screen';

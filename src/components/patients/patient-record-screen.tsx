@@ -60,7 +60,7 @@ export function PatientRecordScreen() {
         </AtelierText>
       </Pressable>
       <DemoNotice>
-        Ficha fictícia. Foto e documento ainda não são gravados. Anamnese e evolução ficam neste prontuário.
+        Ficha fictícia. Foto e documento ainda não são gravados. Anamnese, evolução e procedimentos ficam neste prontuário.
       </DemoNotice>
 
       {status === 'loading' ? <AtelierText>Carregando a ficha.</AtelierText> : null}
@@ -90,6 +90,11 @@ export function PatientRecordScreen() {
             label="Evolução"
             emphasis="quiet"
             onPress={() => openPatientRecord(record.id, 'evolucao')}
+          />
+          <LoginButton
+            label="Procedimentos"
+            emphasis="quiet"
+            onPress={() => openPatientRecord(record.id, 'procedimentos')}
           />
         </>
       ) : null}
