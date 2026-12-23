@@ -92,7 +92,7 @@ export function HomeScreen({ access }: HomeScreenProps) {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Abrir ficha"
-            onPress={() => openClinical('paciente')}
+            onPress={() => openClinical('pacientes')}
             style={({ pressed }) => [
               styles.hero,
               tablet ? styles.pairItem : null,
@@ -179,7 +179,7 @@ export function HomeScreen({ access }: HomeScreenProps) {
             key={person.id}
             accessibilityRole="button"
             accessibilityLabel={person.name}
-            onPress={() => openClinical('paciente')}
+            onPress={() => openClinical('pacientes')}
             style={({ pressed }) => [
               styles.row,
               {

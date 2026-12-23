@@ -31,7 +31,7 @@ export function DemoDashboard() {
       <DemoMark />
       <DashboardView
         {...model}
-        onOpenPatient={() => openClinical('paciente')}
+        onOpenPatient={() => openClinical('pacientes')}
         onOpenDocument={() => openClinical('termos')}
       />
     </DemoScroll>
@@ -58,7 +58,7 @@ export function DemoPatients() {
         filter={filter}
         onFilterChange={setFilter}
         patients={patients}
-        onPatientPress={() => openClinical('paciente')}
+        onPatientPress={() => openClinical('pacientes')}
         onCreatePatient={() => openClinical('paciente-novo')}
         onBack={() => openClinical('inicio')}
       />

@@ -1,1 +1,1 @@
-export { DemoPatientForm as default } from '@/components/demonstracao/telas-consultorio';
+export { PatientFormScreen as default } from '@/components/patients/patient-form-screen';

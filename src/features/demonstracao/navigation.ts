@@ -7,6 +7,10 @@ export function openClinical(id: string): void {
   router.push(clinicalHref(id));
 }
 
+export function openPatient(id: string): void {
+  router.push({ pathname: '/pacientes/ficha', params: { id } });
+}
+
 export function openDemo(id: DemoScreenId): void {
   router.push(demoHref(id) as Href);
 }

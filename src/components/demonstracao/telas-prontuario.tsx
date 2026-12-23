@@ -26,7 +26,7 @@ export function DemoRecord() {
   return (
     <DemoScroll>
       <DemoMark />
-      <ClinicalRecordView {...model} onOpenSection={(id) => openClinical(id as DemoScreenId)} onBack={() => openClinical('paciente')} />
+      <ClinicalRecordView {...model} onOpenSection={(id) => openClinical(id as DemoScreenId)} onBack={() => openClinical('pacientes')} />
     </DemoScroll>
   );
 }
