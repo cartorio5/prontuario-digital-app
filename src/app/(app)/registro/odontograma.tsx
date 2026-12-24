@@ -1,1 +1,1 @@
-export { DemoOdontogram as default } from '@/components/demonstracao/telas-prontuario';
+export { OdontogramScreen as default } from '@/components/records/odontogram-screen';

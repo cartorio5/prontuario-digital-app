@@ -96,6 +96,16 @@ export function PatientRecordScreen() {
             emphasis="quiet"
             onPress={() => openPatientRecord(record.id, 'procedimentos')}
           />
+          <LoginButton
+            label="Odontograma"
+            emphasis="quiet"
+            onPress={() => openPatientRecord(record.id, 'odontograma')}
+          />
+          <LoginButton
+            label="Mapa facial"
+            emphasis="quiet"
+            onPress={() => openPatientRecord(record.id, 'mapa-facial')}
+          />
         </>
       ) : null}
     </PilotCanvas>

@@ -13,7 +13,15 @@ export function openPatient(id: string): void {
 
 export function openPatientRecord(
   patientId: string,
-  section: 'prontuario' | 'anamnese' | 'historico' | 'evolucao' | 'procedimentos' | 'materiais',
+  section:
+    | 'prontuario'
+    | 'anamnese'
+    | 'historico'
+    | 'evolucao'
+    | 'procedimentos'
+    | 'materiais'
+    | 'odontograma'
+    | 'mapa-facial',
 ): void {
   const pathname =
     section === 'prontuario'
@@ -26,7 +34,11 @@ export function openPatientRecord(
             ? '/registro/evolucao'
             : section === 'procedimentos'
               ? '/registro/procedimentos'
-              : '/registro/materiais';
+              : section === 'odontograma'
+                ? '/registro/odontograma'
+                : section === 'mapa-facial'
+                  ? '/registro/mapa-facial'
+                  : '/registro/materiais';
 
   router.push({ pathname, params: { paciente: patientId } });
 }

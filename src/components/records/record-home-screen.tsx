@@ -135,6 +135,8 @@ export function RecordHomeScreen() {
           <LoginButton label="Anamnese" onPress={() => openPatientRecord(record.id, 'anamnese')} />
           <LoginButton label="Evolução" onPress={() => openPatientRecord(record.id, 'evolucao')} />
           <LoginButton label="Procedimentos" onPress={() => openPatientRecord(record.id, 'procedimentos')} />
+          <LoginButton label="Odontograma" onPress={() => openPatientRecord(record.id, 'odontograma')} />
+          <LoginButton label="Mapa facial" onPress={() => openPatientRecord(record.id, 'mapa-facial')} />
           <LoginButton
             label="Produtos e lotes"
             emphasis="quiet"

@@ -10,6 +10,7 @@ import { PilotCanvas } from '@/components/v2/pilot-canvas';
 import { Touch } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-provider';
 import { openPatientRecord } from '@/features/demonstracao/navigation';
+import { createChartGateway } from '@/features/charts/chart-gateway';
 import { createInventoryGateway } from '@/features/inventory/inventory-gateway';
 import { createPatientGateway } from '@/features/patients/patient-gateway';
 import { createRecordGateway, formatRecordDate, type HistoryEntry } from '@/features/records/record-gateway';
@@ -39,11 +40,13 @@ export function HistoryScreen() {
       }
 
       const gateway = createRecordGateway();
-      const [anamnesis, evolutions, addenda, procedures] = await Promise.all([
+      const [anamnesis, evolutions, addenda, procedures, toothMarks, faceNotes] = await Promise.all([
         gateway.readAnamnesis(clinicId, patientId),
         gateway.listEvolutions(clinicId, patientId),
         gateway.listAddenda(clinicId, patientId),
         createInventoryGateway().listProcedures(clinicId, patientId),
+        createChartGateway().listToothMarks(clinicId, patientId),
+        createChartGateway().listFaceNotes(clinicId, patientId),
       ]);
 
       const next: { id: string; createdAt: string; text: string }[] = [];
@@ -73,6 +76,20 @@ export function HistoryScreen() {
           id: item.id,
           createdAt: item.createdAt,
           text: 'Procedimento fictício registrado.',
+        });
+      }
+      for (const item of toothMarks) {
+        next.push({
+          id: item.id,
+          createdAt: item.createdAt,
+          text: 'Marca fictícia no odontograma registrada.',
+        });
+      }
+      for (const item of faceNotes) {
+        next.push({
+          id: item.id,
+          createdAt: item.createdAt,
+          text: 'Nota fictícia no mapa facial registrada.',
         });
       }
 
@@ -133,7 +150,9 @@ export function HistoryScreen() {
       ) : null}
       {status === 'missing' ? <AtelierText>Escolha um paciente desta clínica.</AtelierText> : null}
       {status === 'ready' && entries.length === 0 ? (
-        <AtelierText>Ainda não há anamnese, evolução, adendo ou procedimento neste prontuário.</AtelierText>
+        <AtelierText>
+          Ainda não há anamnese, evolução, adendo, procedimento, odontograma ou mapa facial neste prontuário.
+        </AtelierText>
       ) : null}
       {status === 'ready' && entries.length > 0 ? <Timeline entries={entries} /> : null}
     </PilotCanvas>
